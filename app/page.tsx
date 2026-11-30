@@ -80,17 +80,15 @@ export default function HomePage() {
               Based in Milledgeville, GA • Serving Central Georgia
             </p>
             <h1 className="text-balance text-4xl font-black leading-tight tracking-tight text-white md:text-6xl">
-              Syfernetics builds practical technology solutions for small businesses.
+              Websites, software and intelligent automation built for real-world business.
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">
-              Syfernetics helps local service businesses look professional online, clean up broken digital processes,
-              and build simple systems that save time. The focus stays on practical tools, clear customer paths,
-              and dependable follow-through.
+              Based in Milledgeville, Georgia, Syfernetics builds professional websites, custom workflow tools and practical IT solutions. Explore our independent AI development and software projects, or get help solving a technology problem in your business.
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-              <ButtonLink href="/services">Explore Services</ButtonLink>
-              <ButtonLink href="/contact" variant="secondary">
-                Send Inquiry
+              <ButtonLink href="/contact">Request a Free Review</ButtonLink>
+              <ButtonLink href="/projects" variant="secondary">
+                Explore Our Projects
               </ButtonLink>
             </div>
           </div>
@@ -138,6 +136,15 @@ export default function HomePage() {
           </CardShell>
         </div>
       </section>
+
+      <SectionShell
+        eyebrow="Projects"
+        title="See the technology we build"
+        description="Explore independent AI prototypes, business websites and workflow software. Experimental projects are demonstrations of development work, not promises of production-ready capabilities."
+      >
+        <ProjectGrid limit={6} />
+        <div className="mt-6"><ButtonLink href="/projects" variant="secondary">View All Projects</ButtonLink></div>
+      </SectionShell>
 
       <SectionShell
         eyebrow="Services"
@@ -199,14 +206,6 @@ export default function HomePage() {
             </ClickableCard>
           ))}
         </div>
-      </SectionShell>
-
-      <SectionShell
-        eyebrow="Projects"
-        title="Project proof built around practical business problems"
-        description="See real project examples that show how practical website and technology improvements help businesses work faster and communicate more clearly."
-      >
-        <ProjectGrid limit={6} />
       </SectionShell>
 
       <SectionShell
