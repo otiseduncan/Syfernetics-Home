@@ -8,10 +8,10 @@ export default function Footer() {
         <div className="max-w-sm">
           <p className="text-lg font-bold text-fg">Syfernetics</p>
           <p className="text-xs font-semibold uppercase tracking-widest text-muted mb-2">
-            Websites • Workflow • Practical IT
+            AI • Software • Web
           </p>
           <p className="text-sm leading-6">
-            Websites, workflow automation, and practical IT help for Central Georgia small businesses.
+            Independent AI research, civic technology, websites, workflow automation and practical IT for Central Georgia.
             Based in Milledgeville, GA.
           </p>
         </div>
@@ -36,6 +36,15 @@ export default function Footer() {
             </div>
           </div>
 
+          <div>
+            <p className="font-semibold text-fg mb-2 uppercase tracking-widest text-xs">Development</p>
+            <div className="flex flex-col gap-1.5">
+              <a href="https://github.com/otiseduncan/Syfernetics-Home" className="transition hover:text-accent">GitHub</a>
+              <Link href="/projects/axiom" className="transition hover:text-accent">AXIOM</Link>
+              <Link href="/projects/baldwin-minute-watch" className="transition hover:text-accent">Baldwin Minute Watch</Link>
+              <Link href="/projects/1776-forge" className="transition hover:text-accent">1776 FORGE</Link>
+            </div>
+          </div>
           <div>
             <p className="font-semibold text-fg mb-2 uppercase tracking-widest text-xs">Legal</p>
             <div className="flex flex-col gap-1.5">
