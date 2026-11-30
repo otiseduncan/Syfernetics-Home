@@ -83,7 +83,7 @@ export default function HomePage() {
               Websites, software and intelligent automation built for real-world business.
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">
-              Based in Milledgeville, Georgia, Syfernetics builds professional websites, custom workflow tools and practical IT solutions. Explore our independent AI development and software projects, or get help solving a technology problem in your business.
+              Syfernetics builds professional websites, custom workflow tools and practical IT solutions in Central Georgia. Our independent research spans local artificial intelligence and civic technology, applying software to real-world business and community needs.
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
               <ButtonLink href="/contact">Request a Free Review</ButtonLink>
@@ -138,9 +138,9 @@ export default function HomePage() {
       </section>
 
       <SectionShell
-        eyebrow="Projects"
+        eyebrow="Featured technology & innovation"
         title="See the technology we build"
-        description="Explore independent AI prototypes, business websites and workflow software. Experimental projects are demonstrations of development work, not promises of production-ready capabilities."
+        description="Explore AXIOM, our local AI research project, Baldwin Minute Watch and 1776 FORGE, alongside business websites and workflow software. Experimental projects are demonstrations of development work, not promises of production-ready capabilities."
       >
         <ProjectGrid limit={6} />
         <div className="mt-6"><ButtonLink href="/projects" variant="secondary">View All Projects</ButtonLink></div>
