@@ -11,7 +11,7 @@ const localSeoRoutes = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = 'https://www.syfernetics.com'
-  const routes = [...new Set([...sitemapRoutes, ...localSeoRoutes])]
+  const routes = Array.from(new Set([...sitemapRoutes, ...localSeoRoutes]))
 
   return routes.map((route) => ({
     url: base + route,
