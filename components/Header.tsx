@@ -14,7 +14,7 @@ export default function Header() {
         <Link href="/" className="flex flex-col leading-tight">
           <span className="text-xl font-extrabold tracking-tight text-fg">Syfernetics</span>
           <span className="text-[10px] font-semibold tracking-widest text-muted uppercase">
-            Websites • Workflow • Practical IT
+            AI • Software • Web
           </span>
         </Link>
 
@@ -22,6 +22,7 @@ export default function Header() {
           className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-sm font-semibold text-fg md:hidden"
           onClick={() => setOpen((value) => !value)}
           aria-label="Toggle navigation"
+          aria-expanded={open}
         >
           Menu
         </button>
