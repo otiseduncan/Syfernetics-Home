@@ -6,16 +6,16 @@ import Footer from '@/components/Footer'
 export const metadata = {
   metadataBase: new URL('https://www.syfernetics.com'),
   title:
-    'Syfernetics | AI, Software & Website Development in Georgia',
+    'Syfernetics | Milledgeville Web Design & Website Refreshes',
   description:
-    'Georgia-based website development, workflow automation and IT support, alongside independent AI research and civic technology projects.',
+    'Web design, website refreshes from $500, and workflow automation for shops, contractors, and other service businesses in Central Georgia.',
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'Syfernetics | AI, Software & Website Development in Georgia',
+    title: 'Syfernetics | Milledgeville Web Design & Website Refreshes',
     description:
-      'Georgia-based website development, workflow automation and IT support, alongside independent AI research and civic technology projects.',
+      'Web design, website refreshes from $500, and workflow automation for shops, contractors, and other service businesses in Central Georgia.',
     url: 'https://www.syfernetics.com/',
     siteName: 'Syfernetics',
     type: 'website',
@@ -23,9 +23,9 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Syfernetics | AI, Software & Website Development in Georgia',
+    title: 'Syfernetics | Milledgeville Web Design & Website Refreshes',
     description:
-      'Georgia-based website development, workflow automation and IT support, alongside independent AI research and civic technology projects.',
+      'Web design, website refreshes from $500, and workflow automation for shops, contractors, and other service businesses in Central Georgia.',
   },
   verification: {
     google: 'fbeb0a8d990156bc',

@@ -29,8 +29,9 @@ export default function PrivacyPage() {
       >
         <div className="space-y-6 text-slate-300 leading-7">
           <p>
-            Syfernetics collects basic website analytics and inquiry details that visitors submit through
-            contact forms, email, or phone outreach.
+            Syfernetics records basic website activity, such as phone-link taps and successful form submissions.
+            Those event records do not include your name, email address, phone number, or message. We separately
+            receive the details you choose to share through the contact form, email, or phone.
           </p>
           <p>
             Information you provide is used to respond to inquiries, provide requested services, and improve

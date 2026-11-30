@@ -105,13 +105,13 @@ export const localSeoPages: LocalSeoPage[] = [
   },
   {
     slug: 'website-design-milledgeville-ga',
-    title: 'Website Design in Milledgeville GA | Syfernetics',
+    title: 'Milledgeville Web Design & Website Refreshes | Syfernetics',
     description:
-      'Website design and website refresh services for Milledgeville GA small businesses that need professional pages, local SEO structure, and stronger contact flow.',
+      'Milledgeville web design and website refreshes from $500 for shops, contractors, and local service businesses. Request a free 20-minute review.',
     eyebrow: 'Milledgeville Website Design',
-    h1: 'Website Design for Milledgeville, GA Small Businesses',
+    h1: 'Web design and website refreshes in Milledgeville, GA',
     intro:
-      'Syfernetics is based in the Central Georgia market and helps Milledgeville small businesses improve websites, Google visibility, business email, and practical technology workflows.',
+      'Your website should show what you do, where you work, and how to reach you. Based in Milledgeville, we build and refresh websites for repair shops, contractors, and other local service businesses.',
     market: 'Milledgeville, Baldwin County, Eatonton, Lake Oconee, Gray, and nearby Central Georgia communities.',
     services: [
       'New small business websites',

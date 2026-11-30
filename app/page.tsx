@@ -1,3 +1,5 @@
+import PhoneLink from '@/components/PhoneLink'
+import Link from 'next/link'
 import ButtonLink from '@/components/ButtonLink'
 import CardShell from '@/components/CardShell'
 import ClickableCard from '@/components/ClickableCard'
@@ -80,56 +82,53 @@ export default function HomePage() {
               Based in Milledgeville, GA • Serving Central Georgia
             </p>
             <h1 className="text-balance text-4xl font-black leading-tight tracking-tight text-white md:text-6xl">
-              Websites, software and intelligent automation built for real-world business.
+              Websites and workflow automation for Central Georgia service businesses.
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">
-              Syfernetics builds professional websites, custom workflow tools and practical IT solutions in Central Georgia. Our independent research spans local artificial intelligence and civic technology, applying software to real-world business and community needs.
+              Based in Milledgeville, we help repair shops, contractors, and other service teams make it easier for customers to call, request a quote, and get a response.
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-              <ButtonLink href="/contact">Request a Free Review</ButtonLink>
-              <ButtonLink href="/projects" variant="secondary">
-                Explore Our Projects
-              </ButtonLink>
+              <ButtonLink href="/contact">Request a free 20-minute review</ButtonLink>
+              <PhoneLink className="inline-flex items-center py-3 font-semibold text-teal-200 hover:underline">Call 478-343-5252</PhoneLink>
             </div>
+            <Link href="/website-design-milledgeville-ga" className="mt-4 inline-block text-sm font-semibold text-teal-200 underline underline-offset-4">Milledgeville web design and website refreshes</Link>
           </div>
 
           <CardShell className="group relative p-0">
             <div className="relative flex w-full items-center justify-center bg-[radial-gradient(circle_at_top,rgba(34,211,238,0.2),rgba(2,6,23,0.96)_58%)] p-4 sm:p-6 lg:p-7">
               <div className="min-w-0 w-full rounded-xl border border-cyan-300/20 bg-slate-900/75 p-5 sm:p-6 lg:p-7">
-                <p className="text-xs font-black uppercase tracking-[0.22em] text-cyan-300">Special Offer</p>
+                <p className="text-xs font-black uppercase tracking-[0.22em] text-cyan-300">Featured service</p>
                 <h2 className="mt-3 text-2xl font-black leading-tight text-white md:text-[1.9rem]">
-                  Free 20-Minute Website &amp; Workflow Review
+                  Website refreshes from $500
                 </h2>
                 <p className="mt-3 text-sm leading-6 text-slate-300">
-                  Get a quick review of your website, business workflow, or technology setup and receive practical
-                  recommendations for your next step.
+                  Keep the parts of your site that work. We can clarify your services, clean up the mobile layout, and make it easier for customers to get in touch.
                 </p>
 
                 <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
                   <div className="rounded-lg border border-white/10 bg-slate-950/60 p-3">
                     <p className="text-sm font-bold text-white">Website clarity</p>
-                    <p className="mt-1 text-xs leading-5 text-slate-300">Find layout, message, and CTA gaps.</p>
+                    <p className="mt-1 text-xs leading-5 text-slate-300">Show what you do and where you work.</p>
                   </div>
                   <div className="rounded-lg border border-white/10 bg-slate-950/60 p-3">
-                    <p className="text-sm font-bold text-white">Workflow friction</p>
-                    <p className="mt-1 text-xs leading-5 text-slate-300">Spot repetitive steps worth simplifying.</p>
+                    <p className="text-sm font-bold text-white">Quote requests</p>
+                    <p className="mt-1 text-xs leading-5 text-slate-300">Give customers a clear way to ask for an estimate.</p>
                   </div>
                   <div className="rounded-lg border border-white/10 bg-slate-950/60 p-3">
-                    <p className="text-sm font-bold text-white">Practical next steps</p>
-                    <p className="mt-1 text-xs leading-5 text-slate-300">Leave with focused recommendations.</p>
+                    <p className="text-sm font-bold text-white">Mobile contact</p>
+                    <p className="mt-1 text-xs leading-5 text-slate-300">Make your phone number easy to find and tap.</p>
                   </div>
                 </div>
 
                 <div className="mt-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-                  <ButtonLink href="/contact" className="w-full md:w-auto">Book an Inquiry</ButtonLink>
+                  <Link href="/services/website-refresh" className="py-2 font-semibold text-teal-200 underline underline-offset-4">See what a refresh includes</Link>
                   <p className="text-xs font-semibold uppercase leading-5 tracking-[0.14em] text-cyan-200 md:text-right">
                     For Central Georgia small businesses
                   </p>
                 </div>
 
                 <p className="mt-4 text-xs leading-5 text-slate-400">
-                  Practical websites, automation, and IT help built for businesses that need tools they can actually
-                  use.
+                  Final pricing depends on the scope of the refresh.
                 </p>
               </div>
             </div>
@@ -137,13 +136,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <SectionShell
-        eyebrow="Featured technology & innovation"
-        title="See the technology we build"
-        description="Explore AXIOM, our local AI research project, Baldwin Minute Watch and 1776 FORGE, alongside business websites and workflow software. Experimental projects are demonstrations of development work, not promises of production-ready capabilities."
-      >
-        <ProjectGrid limit={6} />
-        <div className="mt-6"><ButtonLink href="/projects" variant="secondary">View All Projects</ButtonLink></div>
+      <SectionShell eyebrow="Selected work" title="A clearer website for a mobile automotive service">
+        <CardShell className="p-6 md:p-7">
+          <p className="max-w-3xl leading-7 text-slate-300">For FUZE Boxx, we organized mobile diagnostics and ADAS services so repair shops could see what the business offers and how to reach it.</p>
+          <Link href="/website-design-milledgeville-ga#fuze-boxx" className="mt-4 inline-block font-semibold text-teal-200 underline underline-offset-4">See the FUZE Boxx project</Link>
+        </CardShell>
       </SectionShell>
 
       <SectionShell
@@ -209,6 +206,15 @@ export default function HomePage() {
       </SectionShell>
 
       <SectionShell
+        eyebrow="Featured technology & innovation"
+        title="See the technology we build"
+        description="Explore AXIOM, our local AI research project, Baldwin Minute Watch and 1776 FORGE, alongside business websites and workflow software. Experimental projects are demonstrations of development work, not promises of production-ready capabilities."
+      >
+        <ProjectGrid limit={6} />
+        <div className="mt-6"><ButtonLink href="/projects" variant="secondary">View All Projects</ButtonLink></div>
+      </SectionShell>
+
+      <SectionShell
         eyebrow="Process"
         title="A simple process built for clarity"
         description="Small business owners do not need a complicated technical process. They need clear steps, clear scope, and clear deliverables."
@@ -267,7 +273,7 @@ export default function HomePage() {
             the goal is the same: solve the real problem and make the next step clear.
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-            <ButtonLink href="/contact">Send Inquiry</ButtonLink>
+            <ButtonLink href="/contact">Request a free 20-minute review</ButtonLink>
             <ButtonLink href="/projects" variant="secondary">
               View Projects
             </ButtonLink>
