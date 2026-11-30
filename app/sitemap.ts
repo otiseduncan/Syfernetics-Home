@@ -11,11 +11,10 @@ const localSeoRoutes = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = 'https://www.syfernetics.com'
-  const routes = [...sitemapRoutes, ...localSeoRoutes]
+  const routes = [...new Set([...sitemapRoutes, ...localSeoRoutes])]
 
   return routes.map((route) => ({
     url: base + route,
-    lastModified: new Date(),
     changeFrequency: route === '/' ? 'weekly' : 'monthly',
     priority: route === '/' ? 1 : 0.8,
   }))
