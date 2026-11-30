@@ -18,6 +18,33 @@
 
 export const projects: Project[] = [
   {
+    slug: 'axiom',
+    title: 'AXIOM',
+    category: 'Artificial Intelligence / Research & Development',
+    description: 'An experimental local-first AI assistant exploring voice interaction, persistent memory, research tools and computer-assisted workflows on consumer hardware.',
+    stack: ['Local AI', 'Agent Workflows', 'Voice', 'Research'],
+    href: '/projects/axiom',
+    ctaLabel: 'Explore AXIOM →',
+  },
+  {
+    slug: 'baldwin-minute-watch',
+    title: 'Baldwin Minute Watch',
+    category: 'Civic Technology / Digital Journalism',
+    description: 'A regional digital news platform focused on public records, community reporting and accessible local government information in Middle Georgia.',
+    stack: ['Digital Publishing', 'Cloudflare', 'Public Information'],
+    href: '/projects/baldwin-minute-watch',
+    ctaLabel: 'Explore the platform →',
+  },
+  {
+    slug: '1776-forge',
+    title: '1776 FORGE',
+    category: 'Civic Technology / Data Systems',
+    description: 'Fellowship for Open Records and Government Examination: a public-records research system supporting document organization, retrieval and evidence-based reporting.',
+    stack: ['Cloudflare Workers', 'D1', 'Document Research'],
+    href: '/projects/1776-forge',
+    ctaLabel: 'Explore FORGE →',
+  },
+  {
     slug: 'xoduz-ai-avatar-console',
     title: 'Xoduz AI Avatar Console',
     category: 'Local AI / Web App / Workflow System',
