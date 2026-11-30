@@ -4,21 +4,22 @@ import ProjectGrid from '@/components/ProjectGrid'
 import SectionShell from '@/components/SectionShell'
 
 export const metadata = {
-  title: 'Syfernetics Projects | Websites, Workflow Tools & Practical IT Demos',
+  alternates: { canonical: '/projects' },
+  title: 'Syfernetics Projects | AI, Websites & Workflow Software',
   description:
-    'View Syfernetics projects showing website design, workflow automation, dashboards, local SEO structure, and practical business technology solutions.',
+    'Explore Syfernetics AI prototypes, business websites, dashboards and workflow software projects.',
   openGraph: {
-    title: 'Syfernetics Projects | Websites, Workflow Tools & Practical IT Demos',
+    title: 'Syfernetics Projects | AI, Websites & Workflow Software',
     description:
-      'View Syfernetics projects showing website design, workflow automation, dashboards, local SEO structure, and practical business technology solutions.',
+      'Explore Syfernetics AI prototypes, business websites, dashboards and workflow software projects.',
     type: 'website',
     url: 'https://www.syfernetics.com/projects',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Syfernetics Projects | Websites, Workflow Tools & Practical IT Demos',
+    title: 'Syfernetics Projects | AI, Websites & Workflow Software',
     description:
-      'View Syfernetics projects showing website design, workflow automation, dashboards, local SEO structure, and practical business technology solutions.',
+      'Explore Syfernetics AI prototypes, business websites, dashboards and workflow software projects.',
   },
 }
 
@@ -37,9 +38,7 @@ export default function ProjectsPage() {
         <CardShell className="mt-6 p-6">
           <h2 className="mb-3 text-2xl font-bold text-white">What these projects show</h2>
           <p className="leading-8 text-slate-300">
-            Each Syfernetics project starts with a practical business problem and ends with a clearer website, a
-            stronger workflow, or a more useful digital system. The focus is solving the right problem,
-            not adding complexity for its own sake.
+            Our portfolio includes prototypes, demonstrations and business websites at different stages of development. The focus is solving practical problems, not adding complexity for its own sake.
           </p>
         </CardShell>
       </SectionShell>
