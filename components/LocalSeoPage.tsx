@@ -6,6 +6,7 @@ import type { LocalSeoPage as LocalSeoPageData } from '@/lib/localSeoPages'
 
 type Props = {
   page: LocalSeoPageData
+  children?: React.ReactNode
 }
 
 function BulletList({ items }: { items: string[] }) {
@@ -21,7 +22,7 @@ function BulletList({ items }: { items: string[] }) {
   )
 }
 
-export default function LocalSeoPage({ page }: Props) {
+export default function LocalSeoPage({ page, children }: Props) {
   const pageSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -46,7 +47,7 @@ export default function LocalSeoPage({ page }: Props) {
             <h2 className="mb-3 text-2xl font-bold text-white">Built for this market</h2>
             <p className="leading-8 text-slate-300">{page.market}</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/contact">Request a Free Review</ButtonLink>
+              <ButtonLink href="/contact">Request a free 20-minute review</ButtonLink>
               <ButtonLink href="/pricing" variant="secondary">
                 View Starting Packages
               </ButtonLink>
@@ -61,6 +62,8 @@ export default function LocalSeoPage({ page }: Props) {
             </p>
           </CardShell>
         </div>
+
+        {children}
 
         <div className="mt-6 grid gap-6 lg:grid-cols-3">
           <CardShell className="p-6">
@@ -86,7 +89,7 @@ export default function LocalSeoPage({ page }: Props) {
             and what practical change should happen first.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="/contact">Send Inquiry</ButtonLink>
+            <ButtonLink href="/contact">Request a free 20-minute review</ButtonLink>
             <ButtonLink href="/service-area" variant="secondary">
               View Service Area
             </ButtonLink>

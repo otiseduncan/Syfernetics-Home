@@ -9,14 +9,14 @@ export async function POST(request: Request) {
     const businessName = String(body.businessName || "").trim();
     const email = String(body.email || "").trim();
     const phone = String(body.phone || "").trim();
-    const serviceNeeded = String(body.serviceNeeded || "").trim();
+    const serviceNeeded = String(body.serviceNeeded || "").trim() || "Free website and workflow review";
     const currentWebsite = String(body.currentWebsite || "").trim();
     const preferredContactMethod = String(body.preferredContactMethod || "").trim();
     const message = String(body.message || "").trim();
 
-    if (!name || !email || !serviceNeeded || !message) {
+    if (!name || name.length > 120 || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message || message.length > 4000) {
       return NextResponse.json(
-        { error: "Name, email, service needed, and message are required." },
+        { error: "Enter your name, a valid email address, and a message of up to 4,000 characters." },
         { status: 400 }
       );
     }
@@ -76,7 +76,7 @@ ${message}
       `,
     });
 
-    if (error) {
+    if (error || !data?.id) {
       console.error("Resend contact form error:", error);
 
       return NextResponse.json(
@@ -85,7 +85,8 @@ ${message}
       );
     }
 
-    return NextResponse.json({ success: true, id: data?.id });
+    console.info(JSON.stringify({ event: "syfernetics_review_requested" }));
+    return NextResponse.json({ success: true });
   } catch (error: any) {
     console.error("Contact form error:", {
       message: error?.message,

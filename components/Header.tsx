@@ -27,7 +27,7 @@ export default function Header() {
           Menu
         </button>
 
-        <div className="hidden items-center gap-6 md:flex">
+        <div className="hidden items-center gap-4 lg:gap-6 md:flex">
           {topLevelPages.map((link) => (
             <Link
               key={link.href}
@@ -41,7 +41,7 @@ export default function Header() {
             href="/contact"
             className={`${getButtonClassName('secondary')} px-4 py-2 text-sm`}
           >
-            Book Free Review
+            Request a free review
           </Link>
         </div>
       </nav>
@@ -64,7 +64,7 @@ export default function Header() {
               className={`${getButtonClassName('secondary')} justify-center px-4 py-3 text-sm`}
               onClick={() => setOpen(false)}
             >
-              Book Free Review
+              Request a free review
             </Link>
           </div>
         </div>

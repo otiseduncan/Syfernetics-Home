@@ -1,3 +1,4 @@
+import PhoneLink from '@/components/PhoneLink'
 import Link from 'next/link'
 import { topLevelPages } from '@/lib/siteConfig'
 
@@ -31,7 +32,7 @@ export default function Footer() {
           <div>
             <p className="font-semibold text-fg mb-2 uppercase tracking-widest text-xs">Contact</p>
             <div className="flex flex-col gap-1.5">
-              <a href="tel:4783435252" className="transition hover:text-accent">478-343-5252</a>
+              <PhoneLink className="transition hover:text-accent">478-343-5252</PhoneLink>
               <a href="mailto:otis.duncan@syfernetics.com" className="transition hover:text-accent">otis.duncan@syfernetics.com</a>
             </div>
           </div>
