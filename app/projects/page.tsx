@@ -7,7 +7,7 @@ export const metadata = {
   alternates: { canonical: '/projects' },
   title: 'Syfernetics Projects | AI, Websites & Workflow Software',
   description:
-    'Explore Syfernetics AI prototypes, business websites, dashboards and workflow software projects.',
+    'Explore AXIOM, civic technology, business websites, dashboards and workflow software from Syfernetics.',
   openGraph: {
     title: 'Syfernetics Projects | AI, Websites & Workflow Software',
     description:
@@ -29,8 +29,8 @@ export default function ProjectsPage() {
     <PageShell>
       <SectionShell
         eyebrow="Projects"
-        title="Syfernetics project proof built around practical business problems"
-        description="Explore selected Syfernetics projects focused on small business websites, workflow tools, dashboards, brand direction, and practical technology solutions."
+        title="Technology in action"
+        description="Explore our independent AI research, civic technology and commercial software projects, from experimental prototypes to public websites."
         headingAs="h1"
       >
         <ProjectGrid />
