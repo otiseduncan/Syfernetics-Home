@@ -30,7 +30,7 @@ export default function Page() {
       </CardShell>
       <div id="fuze-boxx" className="mt-6 scroll-mt-28">
         <CardShell className="grid items-center gap-6 p-6 md:grid-cols-2 md:p-7">
-          <Image src="/images/projects/fuze-boxx-website.png" width={800} height={500} sizes="(max-width: 768px) 90vw, 45vw" alt="Screenshot of the FUZE Boxx mobile automotive services website" className="h-auto w-full rounded-xl border border-white/10" />
+          <Image src="/images/projects/fuze-boxx-website.png" width={1617} height={1250} sizes="(max-width: 768px) 90vw, 45vw" alt="Screenshot of the FUZE Boxx mobile automotive services website" className="h-auto w-full rounded-xl border border-white/10" />
           <div>
             <p className="text-sm font-bold uppercase tracking-widest text-teal-300">Project example</p>
             <h2 className="mt-2 text-2xl font-bold text-white">FUZE Boxx: Make a specialized service easier to understand</h2>
