@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="border-t border-white/10 bg-bg px-6 py-10 text-muted">
       <div className="mx-auto max-w-6xl flex flex-col gap-8 md:flex-row md:justify-between">
         <div className="max-w-sm">
-          <p className="text-lg font-bold text-fg">Syfernetics</p>
+          <img src="/images/brand/syfernetics.webp" alt="Syfernetics" width="350" height="175" className="mb-3 h-auto w-56 rounded-lg"/>
           <p className="text-xs font-semibold uppercase tracking-widest text-muted mb-2">
             AI • Software • Web
           </p>

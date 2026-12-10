@@ -12,9 +12,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-white/10 bg-bg/90 backdrop-blur-xl">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" className="flex shrink-0 items-center gap-3 leading-tight">
-          <svg viewBox="0 0 512 512" width="40" height="40" aria-hidden="true" className="shrink-0 rounded-lg border border-cyan-200/25 bg-[#06111a] text-cyan-200">
-            <path d="M363 116H214l-87 102 48 54h142l18 20-44 52H148l-33 53h199l87-102-49-56H213l-18-19 43-51h93z" fill="currentColor"/>
-          </svg>
+          <img src="/images/brand/emblem.png" alt="" width="48" height="48" className="shrink-0 rounded-lg"/>
           <span>
             <span className="block text-lg font-extrabold tracking-tight text-fg sm:text-xl">Syfernetics</span>
             <span className="block text-[10px] font-semibold uppercase tracking-widest text-muted">AI · Software · Web</span>
