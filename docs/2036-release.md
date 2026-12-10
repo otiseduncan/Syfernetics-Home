@@ -15,5 +15,5 @@ This release continues the existing Next.js site and retains the canonical domai
 1. Use the exact committed revision from a clean checkout. Do not deploy untracked working files or production-test recordings.
 2. Run the Phase A and B SEO validation scripts, then run the production build.
 3. Start the build at 127.0.0.1:3041, then run `node scripts/smoke-2036.mjs`. Set REQUIRE_CONDUCTOR_DEMO=1 when the reviewed current MP4 is included.
-4. Check the mobile navigation, all contact fields, the architecture disclosures and video playback in browser. Do not send an unsolicited test inquiry.
+4. Check the mobile navigation, all contact fields, the architecture disclosures and video playback in browser. Do not send an unsolicited test inquiry. Headless browser checks covered all 30 sitemap routes at 320, 390, 820, and 1440 CSS pixels. The contact UI success state was checked with a browser-intercepted response; malformed submissions were tested against the real local route without emailing anyone.
 5. Publish via the existing Syfernetics deployment. On the public endpoint, rerun `node scripts/smoke-2036.mjs https://www.syfernetics.com`, verify the deployment identifies the expected SHA, and check browser playback.

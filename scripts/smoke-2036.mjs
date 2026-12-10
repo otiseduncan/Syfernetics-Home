@@ -26,7 +26,8 @@ for (const { pathname } of urls) {
   assert.match(html, /<main[\s>]/, pathname + ' has no main region')
   assert.match(html, /<h1[\s>]/, pathname + ' has no primary heading')
   assert(html.includes('brand-shell'), pathname + ' has no shared design shell')
-  assert(html.includes(`rel="canonical" href="${canonicalHost}${pathname}"`), pathname + ' changed its canonical URL')
+  const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1]
+  assert(canonical && new URL(canonical).href === new URL(pathname, canonicalHost).href, pathname + ' changed its canonical URL')
   for (const [, media] of html.matchAll(/src="(\/videos\/[^"]+\.mp4)"/g)) foundMedia.add(media)
 }
 const home = await (await get('/')).text()
