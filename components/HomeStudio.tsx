@@ -17,7 +17,6 @@ const leadServices = [
   {title:'IT that keeps the day moving', detail:'Make business email, Wi-Fi, and everyday technology more dependable.', href:'/services/it-help', label:'Small-business IT', mark:'signal'},
 ]
 
-const paths = ['/services/website-refresh','/services/website-design','/services/workflow-automation','/services/business-email-setup','/services/networking-wifi','/services/care-plans']
 const knownFaq = [
   ['Do I need a brand-new website?', 'Not necessarily. A focused refresh can improve an existing site’s structure, clarity, and contact flow.'],
   ['Can we do the work remotely?', 'Many website and workflow projects can be done remotely. In-person support is available for suitable Central Georgia projects.'],
@@ -85,9 +84,9 @@ export default function HomeStudio() {
             <Link href="/pricing" className={styles.textLink}>Compare all packages <span aria-hidden="true">→</span></Link>
           </div>
           <ul className={styles.priceList}>
-            {pricingPackages.map((pkg, i) => (
+            {pricingPackages.map((pkg) => (
               <li key={pkg.name}>
-                <Link href={paths[i] ?? pkg.href} className={styles.rate}>
+                <Link href={pkg.href} className={styles.rate}>
                   <span className="min-w-0"><span className="block font-bold text-white">{pkg.name}</span><span className="mt-1 block text-sm leading-5 text-slate-300">{pkg.includes[0]}</span></span>
                   <span className="font-mono text-sm font-semibold text-cyan-200">{pkg.price}</span>
                 </Link>

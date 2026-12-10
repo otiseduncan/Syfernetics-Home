@@ -431,7 +431,7 @@ export const pricingPackages: PricingPackage[] = [
       'Service wording refinement',
       'CTA and contact path improvements',
     ],
-    href: '/services',
+    href: '/services/website-refresh',
   },
   {
     name: 'Small Business Website',
@@ -444,7 +444,7 @@ export const pricingPackages: PricingPackage[] = [
       'Service and trust-page guidance',
       'Launch and handoff support',
     ],
-    href: '/services',
+    href: '/services/website-design',
     featured: true,
   },
   {
@@ -458,7 +458,7 @@ export const pricingPackages: PricingPackage[] = [
       'Notifications setup',
       'Documentation and next-step plan',
     ],
-    href: '/services',
+    href: '/services/workflow-automation',
   },
   {
     name: 'Business Email Setup',
@@ -471,7 +471,7 @@ export const pricingPackages: PricingPackage[] = [
       'SPF/DKIM/DMARC basics',
       'Security-minded account setup',
     ],
-    href: '/services',
+    href: '/services/business-email-setup',
   },
   {
     name: 'Network & Wi-Fi Checkup',
@@ -484,7 +484,7 @@ export const pricingPackages: PricingPackage[] = [
       'Network organization guidance',
       'Practical recommendation summary',
     ],
-    href: '/services',
+    href: '/services/networking-wifi',
   },
   {
     name: 'Website Care Plan',
@@ -497,7 +497,7 @@ export const pricingPackages: PricingPackage[] = [
       'Small edits and cleanups',
       'Priority support window',
     ],
-    href: '/services',
+    href: '/services/care-plans',
   },
 ]
 

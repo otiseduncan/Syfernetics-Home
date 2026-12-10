@@ -32,6 +32,12 @@ for (const { pathname } of urls) {
 }
 const home = await (await get('/')).text()
 assert(home.includes('CYRA') && home.includes('/projects/calibration-iq'), 'Missing flagship or project link')
+const priceOrder = ['website-refresh','website-design','workflow-automation','business-email-setup','networking-wifi','care-plans']
+const pricePage = await (await get('/pricing')).text()
+const priceBlock = home.match(/<section[^>]+id="starting-packages"[\s\S]*?<\/section>/)?.[0] ?? ''
+const detailedCards = [...pricePage.matchAll(/aria-label="Open [^"]+ package details"[^>]*href="([^"]+)"|href="([^"]+)"[^>]*aria-label="Open [^"]+ package details"/g)].map(m => m[1] || m[2])
+assert.deepEqual(detailedCards, priceOrder.map(slug => '/services/' + slug), 'Pricing cards do not match their service routes')
+assert.deepEqual([...priceBlock.matchAll(/href="(\/services\/[^"]+)"/g)].map(m=>m[1]), detailedCards, 'Homepage prices drifted from pricing route links')
 const x = await (await get('/projects/x')).text()
 assert(x.includes('id="architecture"') && x.includes('<details'), 'Missing architecture explorer')
 assert(x.includes('/videos/evolution-of-x.mp4'), 'Missing archive trailer')
