@@ -10,3 +10,6 @@ public/videos/conductor-demo.mp4 -filter -diff -merge -text
 public/videos/cyra-avatar-loop.mp4 -filter -diff -merge -text
 
 public/videos/omega-engineering-study.mp4 -filter -diff -merge -text
+
+public/videos/conductor-cyra-production.mp4 -filter -diff -merge -text
+public/videos/cyra-production-loop.mp4 -filter -diff -merge -text

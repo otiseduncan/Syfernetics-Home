@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: 'Meet X | Syfernetics AI Research',
     description: 'Local inference, voice, and the engineering behind the CYRA avatar.',
     url: '/projects/x',
-    images: [{url:'/images/archive/conductor-desktop.webp', width:1440, height:900, alt:'Conductor with the CYRA avatar'}],
+    images: [{url:'/images/conductor-cyra-production.webp', width:1440, height:810, alt:'Conductor with the CYRA avatar'}],
   },
 }
 
@@ -52,8 +52,8 @@ export default function XPage() {
             </div>
           </div>
           <figure className="system-panel overflow-hidden rounded-2xl border">
-            <Image src="/images/archive/conductor-desktop.webp" alt="CYRA and Conductor’s desktop controls" width={1440} height={900} sizes="(max-width: 768px) 100vw, 50vw" priority className="h-auto w-full" />
-            <figcaption className="border-t border-white/10 px-4 py-3 text-sm text-slate-300">Actual Conductor desktop capture.</figcaption>
+            <Image src="/images/conductor-cyra-production.webp" alt="CYRA and Conductor’s desktop controls" width={1440} height={810} sizes="(max-width: 768px) 100vw, 50vw" priority className="h-auto w-full" />
+            <figcaption className="border-t border-white/10 px-4 py-3 text-sm text-slate-300">Current Conductor desktop, recorded on Omega.</figcaption>
           </figure>
         </div>
       </section>

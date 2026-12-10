@@ -19,13 +19,13 @@ export default function CyraHeroMotion() {
       <video
         ref={player}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_43%]"
         autoPlay muted playsInline loop preload="none"
         onPlay={() => setPaused(false)}
         onPause={() => setPaused(true)}
         style={{ maskImage: 'linear-gradient(to right, transparent, black 20%, black 84%, transparent)' }}
       >
-        <source src="/videos/cyra-avatar-loop.mp4" type="video/mp4" />
+        <source src="/videos/cyra-production-loop.mp4" type="video/mp4" />
       </video>
       <button
         type="button"

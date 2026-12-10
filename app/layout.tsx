@@ -20,11 +20,11 @@ export const metadata = {
     siteName: 'Syfernetics',
     type: 'website',
     locale: 'en_US',
-    images: [{url: '/images/archive/conductor-desktop.webp', width: 1440, height: 900, alt: 'CYRA on the Conductor desktop'}],
+    images: [{url: '/images/conductor-cyra-production.webp', width: 1440, height: 810, alt: 'CYRA on the Conductor desktop'}],
   },
   twitter: {
     card: 'summary_large_image',
-    images: ['/images/archive/conductor-desktop.webp'],
+    images: ['/images/conductor-cyra-production.webp'],
     title: 'Syfernetics | Milledgeville Web Design & Website Refreshes',
     description:
       'Web design, website refreshes from $500, and workflow automation for shops, contractors, and other service businesses in Central Georgia.',

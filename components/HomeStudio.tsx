@@ -36,6 +36,26 @@ function ServiceSignal({mark}: {mark:string}) {
   )
 }
 
+type StudioPlateProps = {
+  id: 'packages' | 'process' | 'region' | 'lab'
+  alt: string
+  sizes: string
+}
+
+function StudioPlate({ id, alt, sizes }: StudioPlateProps) {
+  return (
+    <div className={`${styles.plate} ${styles[id]}`} data-editorial-image={id}>
+      <Image
+        src={`/images/editorial/2036-${id}.webp`}
+        alt={alt}
+        fill
+        sizes={sizes}
+        className={styles.plateImage}
+      />
+    </div>
+  )
+}
+
 export default function HomeStudio() {
   return (
     <div className={styles.studio}>
@@ -77,10 +97,11 @@ export default function HomeStudio() {
 
       <section id="starting-packages" className="mx-auto max-w-6xl scroll-mt-24 py-12 sm:py-16">
         <div className={styles.pricing}>
-          <div className="p-6 sm:p-9">
+          <div className={styles.priceIntro}>
             <p className={styles.kicker}>STARTING PACKAGES</p>
             <h2 className="mt-3 text-balance text-3xl font-black text-white sm:text-5xl">Know the starting point.</h2>
             <p className="mt-4 max-w-xl leading-relaxed text-slate-300">Pick the closest fit. The final scope and quote depend on the work we agree to do.</p>
+            <StudioPlate id="packages" alt="Illustration of packaged technology services on a dark cyan-lit workbench" sizes="(max-width: 768px) 94vw, 45vw" />
             <Link href="/pricing" className={styles.textLink}>Compare all packages <span aria-hidden="true">→</span></Link>
           </div>
           <ul className={styles.priceList}>
@@ -97,8 +118,13 @@ export default function HomeStudio() {
       </section>
 
       <section id="how-we-work" className="mx-auto max-w-6xl scroll-mt-24 py-12 sm:py-16">
-        <p className={styles.kicker}>PROJECT PROCESS</p>
-        <h2 className="mt-3 text-balance text-3xl font-black text-white sm:text-5xl">From first call to handoff.</h2>
+        <div className={styles.processLead}>
+          <StudioPlate id="process" alt="Illustration of an engineering workbench with design sketches, a prototype, and test equipment" sizes="(max-width: 768px) 94vw, 61vw" />
+          <div className={styles.processCopy}>
+            <p className={styles.kicker}>PROJECT PROCESS</p>
+            <h2 className="mt-3 text-balance text-3xl font-black text-white sm:text-5xl">From first call to handoff.</h2>
+          </div>
+        </div>
         <ol className={styles.timeline}>
           {outcomes.map(([number, title, copy, result]) => (
             <li key={number} className="relative min-w-0">
@@ -111,15 +137,27 @@ export default function HomeStudio() {
         </ol>
       </section>
 
-      <section className="mx-auto my-10 grid max-w-6xl gap-8 border-t border-white/10 pt-10 md:my-16 md:grid-cols-2 md:gap-12">
+      <section id="local-support" className="mx-auto my-10 max-w-6xl scroll-mt-24 md:my-16" aria-labelledby="local-support-heading">
+        <div className={styles.regionLead}>
+          <div className={styles.regionCopy}>
+            <p className={styles.kicker}>BASED IN MILLEDGEVILLE, GEORGIA</p>
+            <h2 id="local-support-heading" className="mt-3 text-3xl font-black text-white sm:text-5xl">Local when it helps.</h2>
+            <p className="mt-4 max-w-md leading-relaxed text-slate-300">We serve Central Georgia, including Eatonton, Macon, Warner Robins, Perry, and the Lake Oconee area. Remote work is available when it suits the project.</p>
+            <Link href="/service-area" className={styles.textLink}>See the service area <span aria-hidden="true">→</span></Link>
+          </div>
+          <figure className={styles.regionFigure}>
+            <StudioPlate id="region" alt="Illustrated riverside town at dusk, inspired by Central Georgia" sizes="(max-width: 768px) 94vw, 58vw" />
+            <figcaption className={styles.regionCaption}>Central Georgia-inspired illustration</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className={`mx-auto my-10 max-w-6xl md:my-16 ${styles.faq}`} aria-labelledby="home-faq-heading">
         <div>
-          <p className={styles.kicker}>BASED IN MILLEDGEVILLE, GEORGIA</p>
-          <h2 className="mt-3 text-3xl font-black text-white">Local when it helps.</h2>
-          <p className="mt-4 max-w-md leading-relaxed text-slate-300">We serve Central Georgia, including Eatonton, Macon, Warner Robins, Perry, and the Lake Oconee area. Remote work is available when it suits the project.</p>
-          <Link href="/service-area" className={styles.textLink}>See the service area <span aria-hidden="true">→</span></Link>
+          <p className={styles.kicker}>GOOD TO KNOW</p>
+          <h2 id="home-faq-heading" className="mt-3 text-2xl font-bold text-white sm:text-3xl">Before you start</h2>
         </div>
         <div>
-          <h2 className="mb-3 text-2xl font-bold text-white">Before you start</h2>
           {knownFaq.map(([question, answer]) => (
             <details key={question} className="border-b border-white/10 py-3">
               <summary className="cursor-pointer font-semibold text-cyan-100">{question}</summary>
@@ -130,30 +168,16 @@ export default function HomeStudio() {
         </div>
       </section>
 
-      <section className={`mx-auto mt-14 grid max-w-6xl items-center gap-6 lg:grid-cols-[1fr_.7fr] ${styles.final}`} aria-labelledby="start-heading">
-        <div className="relative z-10 max-w-2xl">
+      <section className={`mx-auto mt-14 max-w-6xl ${styles.final}`} aria-labelledby="start-heading">
+        <StudioPlate id="lab" alt="Cinematic concept illustration of a cyan-lit technology lab" sizes="(max-width: 768px) 94vw, (max-width: 1280px) 94vw, 1152px" />
+        <div className={styles.finalCopy}>
           <p className={styles.kicker}>FREE 20-MINUTE REVIEW</p>
-          <h2 id="start-heading" className="mt-3 text-balance text-4xl font-black leading-none text-white sm:text-6xl">What’s getting in your way?</h2>
-          <p className="mt-5 max-w-lg leading-7 text-slate-300">Bring a website link, a workflow you want to improve, or an IT problem you keep running into. We’ll tell you where we’d start.</p>
+          <h2 id="start-heading" className={styles.finalTitle}>YOUR VISION. OUR ENGINEERING.</h2>
+          <p className="mt-5 max-w-lg leading-7 text-slate-300">Let&apos;s build what comes next.</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <ButtonLink href="/contact">Request a free review</ButtonLink>
-            <ButtonLink href="/projects" variant="secondary">See more work</ButtonLink>
+            <ButtonLink href="/contact">Start a project</ButtonLink>
+            <ButtonLink href="/projects" variant="secondary">Explore the portfolio</ButtonLink>
           </div>
-        </div>
-        <div className="relative rounded-2xl border border-cyan-300/20 bg-[#07121d]/95 p-4 sm:p-6">
-          <p className={styles.kicker}>PREP FOR THE FIRST CALL</p>
-          <ul className="mt-3 divide-y divide-cyan-300/15" aria-label="Ideas for your free review">
-            {[
-              ['web', 'A website link', 'See where customers drop off.'],
-              ['flow', 'A slow handoff', 'Find what the team keeps doing twice.'],
-              ['signal', 'A recurring IT issue', 'Narrow down what is causing it.'],
-            ].map(([mark, title, note]) => (
-              <li key={mark} className="grid grid-cols-[3.25rem_1fr] items-center gap-3 py-2.5">
-                <div className="h-10 w-12 text-cyan-200"><ServiceSignal mark={mark}/></div>
-                <div><p className="text-sm font-semibold text-white">{title}</p><p className="text-xs leading-5 text-slate-300">{note}</p></div>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
     </div>

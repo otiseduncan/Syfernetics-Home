@@ -17,7 +17,7 @@ export type Project = {
 }
 
 export const projects: Project[] = [
-  {slug:'x',title:'X / Conductor',category:'AI Research',description:'The evolution of our local-first assistant and digital human research.',stack:['Local AI','Voice','Agent Orchestration'],href:'/projects/x',imageSrc:'/images/archive/conductor-desktop.webp',imageAlt:'CYRA in the Conductor desktop interface',ctaLabel:'Meet X'},
+  {slug:'x',title:'X / Conductor',category:'AI Research',description:'The evolution of our local-first assistant and digital human research.',stack:['Local AI','Voice','Agent Orchestration'],href:'/projects/x',imageSrc:'/images/conductor-cyra-production.webp',imageAlt:'CYRA in the Conductor desktop interface',ctaLabel:'Meet X'},
   {
     slug: 'calibration-iq',
     title: 'Calibration IQ',
