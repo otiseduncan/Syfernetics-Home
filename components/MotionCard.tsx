@@ -59,9 +59,9 @@ export default function MotionCard({
       } ${className}`}
     >
       <div className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-        <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-cyan-400/8 via-transparent to-emerald-400/8" />
+        <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-cyan-400/8 via-transparent to-cyan-400/8" />
         <div className="absolute -right-20 -top-20 h-44 w-44 rounded-full bg-cyan-400/18 blur-3xl" />
-        <div className="absolute -bottom-20 -left-20 h-44 w-44 rounded-full bg-emerald-400/14 blur-3xl" />
+        <div className="absolute -bottom-20 -left-20 h-44 w-44 rounded-full bg-cyan-400/14 blur-3xl" />
       </div>
 
       <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-white/10 transition duration-300 group-hover:ring-cyan-300/40" />

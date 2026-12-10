@@ -1,3 +1,4 @@
+import ServiceBlueprint from '@/components/ServiceBlueprint'
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import ButtonLink from '@/components/ButtonLink'
@@ -97,6 +98,10 @@ export default function ServicesPage() {
         description="Choose the service that best fits your current business need, then start with a practical review and a clear next-step recommendation."
         headingAs="h1"
       >
+                <figure className="relative mb-6 min-h-56 overflow-hidden rounded-2xl border border-cyan-200/20 bg-slate-950 sm:min-h-80 lg:min-h-96">
+          <Image src="/images/editorial/commercial-website-portfolio.webp" alt="A composition of commercial websites built by Syfernetics" fill sizes="(max-width:1200px) 100vw, 1152px" className="object-cover object-center" />
+          <figcaption className="absolute bottom-3 left-3 rounded-full border border-white/20 bg-slate-950/90 px-3 py-1.5 text-xs text-slate-200">Selected commercial work</figcaption>
+        </figure>
         <div className="mb-8 grid gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:items-start">
           <CardShell className="p-6 md:p-7">
             <h2 className="text-2xl font-bold text-white md:text-3xl">Build the right next step, not extra complexity.</h2>
@@ -126,15 +131,16 @@ export default function ServicesPage() {
               ariaLabel={`Open ${service.title} service details`}
               className="flex h-full flex-col p-6"
             >
-              <p className="mb-2 text-xs font-black uppercase tracking-[0.2em] text-teal-300 transition-colors group-hover:text-teal-100">
+              <ServiceBlueprint kind={service.href.split('/').pop() ?? ''} compact className="mb-4" />
+              <p className="mb-2 text-xs font-black uppercase tracking-[0.2em] text-cyan-300 transition-colors group-hover:text-cyan-100">
                 Service
               </p>
-              <h2 className="mb-3 text-2xl font-bold text-white transition-colors group-hover:text-teal-100">
+              <h2 className="mb-3 text-2xl font-bold text-white transition-colors group-hover:text-cyan-100">
                 {service.title}
               </h2>
               <p className="leading-7 text-slate-300">{service.description}</p>
-              <p className="mt-4 text-sm font-semibold text-teal-300">{service.price}</p>
-              <p className="mt-auto pt-5 text-sm font-semibold text-teal-300 transition-colors group-hover:text-teal-100">
+              <p className="mt-4 text-sm font-semibold text-cyan-300">{service.price}</p>
+              <p className="mt-auto pt-5 text-sm font-semibold text-cyan-300 transition-colors group-hover:text-cyan-100">
                 View service →
               </p>
             </ClickableCard>

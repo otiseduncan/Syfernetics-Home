@@ -1,3 +1,4 @@
+import ServiceBlueprint from '@/components/ServiceBlueprint'
 import ButtonLink from '@/components/ButtonLink'
 import CardShell from '@/components/CardShell'
 import PageShell from '@/components/PageShell'
@@ -14,7 +15,7 @@ function BulletList({ items }: { items: string[] }) {
     <ul className="space-y-3 text-sm text-slate-300">
       {items.map((item) => (
         <li key={item} className="flex gap-2">
-          <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-teal-300" />
+          <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-cyan-300" />
           <span>{item}</span>
         </li>
       ))}
@@ -54,7 +55,7 @@ export default function LocalSeoPage({ page, children }: Props) {
             </div>
           </CardShell>
 
-          <CardShell className="border-teal-300/25 bg-teal-400/10 p-6 md:p-7">
+          <CardShell className="border-cyan-300/25 bg-cyan-400/10 p-6 md:p-7">
             <h2 className="mb-3 text-2xl font-bold text-white">Built to earn inquiries</h2>
             <p className="leading-8 text-slate-300">
               {page.cta} The goal is clear service wording, visible contact paths, useful local signals, and a next
@@ -63,6 +64,7 @@ export default function LocalSeoPage({ page, children }: Props) {
           </CardShell>
         </div>
 
+        <ServiceBlueprint className="mt-6" kind={page.slug.includes('website-design') ? 'website-design' : page.slug.includes('google-business') ? 'google-business-profile' : 'it-help'} />
         {children}
 
         <div className="mt-6 grid gap-6 lg:grid-cols-3">

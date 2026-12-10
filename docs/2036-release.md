@@ -29,3 +29,11 @@ The browser probe intercepts the contact POST. It does not send a real message.
 ## New capture
 
 The 23.6-second demo and nine-second silent CYRA crop derive from the Dec. 10 1920×1080 OBS take, with browser chrome cropped out. The telemetry chart summarizes the contemporaneous device-wide samples and is not an inference-only benchmark. The downloadable demo includes app audio and English captions. No actual customer information or access details are included.
+
+## Final creative refinement
+
+The site uses new, optimized editorial compositions: original Baldwin and Putnam newspaper covers; actual Baldwin County public records for the FORGE composition; actual commercial site previews; and an engineering image pairing a Conductor capture with an explicitly historical Task Manager recording. No staged client records are exposed. Lettering and supporting diagrams are illustrative, not product screenshots, where indicated.
+
+Omega’s 12-second engineering study consists of the Dec. 10 capture and NVIDIA-SMI samples from that session. The chart rolls over the preceding 12 seconds of sampled utilization, aligned approximately by OBS start-log time. These are whole-device readings, not model-only measurements, and the cut is silent. The 1080p narrated-by-X demonstration and its captions remain separate. No new Conductor or AXIOM runtime changes were made.
+
+The refinement smoke pass checks existing SEO routes, actual browser image decode, video playback, navigation, responsive widths, and contact validation without sending a test email. Browser rendering at phone width does not assert a physical device was tested.

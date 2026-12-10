@@ -39,7 +39,7 @@ export default function PrivacyPage() {
           </p>
           <p>
             If you need your submitted inquiry information updated or removed, contact
-            {' '}<a href="mailto:otis.duncan@syfernetics.com" className="text-teal-300 hover:text-teal-100">otis.duncan@syfernetics.com</a>.
+            {' '}<a href="mailto:otis.duncan@syfernetics.com" className="text-cyan-300 hover:text-cyan-100">otis.duncan@syfernetics.com</a>.
           </p>
         </div>
       </SectionShell>

@@ -3,8 +3,8 @@ import Link from 'next/link'
 
 const work = [
   {title:'Calibration IQ', type:'Shop Operations', detail:'Production schedules, vehicle-specific documentation, and a clear handoff for calibration teams.', href:'/projects/calibration-iq', image:'/images/archive/calibration-iq.svg', alt:'Illustrated Calibration IQ workflow'},
-  {title:'Baldwin Minute Watch', type:'Civic Publishing', detail:'A local newsroom built to lead readers from a headline to its supporting records.', href:'/projects/baldwin-minute-watch', image:'/images/archive/BMW-2026-12-09-Baldwin-Page-1-Cinematic.jpg', alt:'Baldwin Minute Watch newspaper front page'},
-  {title:'1776 FORGE', type:'Records Research', detail:'A public-records research system designed around organization, search, and source traceability.', href:'/projects/1776-forge', image:'/images/archive/forge-system.svg', alt:'FORGE public records research diagram'},
+  {title:'Baldwin Minute Watch', type:'Civic Publishing', detail:'A local newsroom built to lead readers from a headline to its supporting records.', href:'/projects/baldwin-minute-watch', image:'/images/editorial/baldwin-minute-watch-newsroom.webp', alt:'Two original Baldwin Minute Watch newspaper front pages'},
+  {title:'1776 FORGE', type:'Records Research', detail:'A public-records research system designed around organization, search, and source traceability.', href:'/projects/1776-forge', image:'/images/editorial/1776-forge-records-desk.webp', alt:'Baldwin County source documents used in public records research'},
   {title:'FUZE Boxx', type:'Commercial Web', detail:'Mobile diagnostics and ADAS services, organized so repair shops can find what they need.', href:'/website-design-milledgeville-ga#fuze-boxx', image:'/images/projects/fuze-boxx-website.png', alt:'FUZE Boxx service website'},
 ]
 

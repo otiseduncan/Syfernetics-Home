@@ -38,7 +38,7 @@ export default function TermsPage() {
           </p>
           <p>
             For questions about current terms, contact
-            {' '}<a href="mailto:otis.duncan@syfernetics.com" className="text-teal-300 hover:text-teal-100">otis.duncan@syfernetics.com</a>.
+            {' '}<a href="mailto:otis.duncan@syfernetics.com" className="text-cyan-300 hover:text-cyan-100">otis.duncan@syfernetics.com</a>.
           </p>
         </div>
       </SectionShell>

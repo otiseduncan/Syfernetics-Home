@@ -36,6 +36,22 @@ const x = await (await get('/projects/x')).text()
 assert(x.includes('id="architecture"') && x.includes('<details'), 'Missing architecture explorer')
 assert(x.includes('/videos/evolution-of-x.mp4'), 'Missing archive trailer')
 if (process.env.REQUIRE_CONDUCTOR_DEMO) assert(x.includes('/videos/conductor-demo.mp4'), 'Missing approved demonstration')
+if (process.env.REQUIRE_EDITORIAL_PASS) {
+  for (const asset of [
+    '/images/editorial/baldwin-minute-watch-newsroom.webp',
+    '/images/editorial/1776-forge-records-desk.webp',
+    '/images/editorial/commercial-website-portfolio.webp',
+    '/images/editorial/omega-inference-proof.webp',
+    '/images/editorial/omega-engineering-study.webp',
+    '/videos/conductor-demo.en.vtt',
+  ]) {
+    const res = await get(asset)
+    assert.equal(res.status, 200, asset + ' failed')
+    assert.match(res.headers.get('content-type') ?? '', asset.endsWith('.vtt') ? /^text\/vtt/i : /^image\/webp/i, asset)
+    await res.arrayBuffer()
+  }
+  assert(x.includes('/videos/omega-engineering-study.mp4'), 'Missing field study')
+}
 for (const path of foundMedia) {
   const res = await get(path, {headers:{Range:'bytes=0-31'}})
   assert.equal(res.status, 206, path + ' failed byte range')

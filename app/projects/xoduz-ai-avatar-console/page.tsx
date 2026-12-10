@@ -135,7 +135,7 @@ export default function XoduzAiAvatarConsolePage() {
               <CardShell key={media.title} className="p-6">
                 <div className="mb-4 flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-xs font-black uppercase tracking-[0.22em] text-teal-300">
+                    <p className="text-xs font-black uppercase tracking-[0.22em] text-cyan-300">
                       {media.status === 'ready' ? 'Video Ready' : 'Preview Coming Soon'}
                     </p>
                     <h3 className="mt-2 text-2xl font-bold text-white">{media.title}</h3>
@@ -167,11 +167,11 @@ export default function XoduzAiAvatarConsolePage() {
                         />
                       </div>
                       <div className="rounded-xl border border-white/10 bg-slate-900/70 p-5">
-                        <p className="text-xs font-black uppercase tracking-[0.22em] text-teal-300">
+                        <p className="text-xs font-black uppercase tracking-[0.22em] text-cyan-300">
                           Build preview video coming soon.
                         </p>
                         <p className="mt-3 text-sm leading-7 text-slate-300">{media.description}</p>
-                        <p className="mt-4 text-sm font-semibold text-teal-200">
+                        <p className="mt-4 text-sm font-semibold text-cyan-200">
                           Local media support is ready for future proof clips.
                         </p>
                       </div>
@@ -218,7 +218,7 @@ export default function XoduzAiAvatarConsolePage() {
           </div>
         </CardShell>
 
-        <CardShell className="mt-6 border-teal-300/25 bg-teal-400/10 p-6">
+        <CardShell className="mt-6 border-cyan-300/25 bg-cyan-400/10 p-6">
           <h2 className="mb-3 text-2xl font-bold text-white">Want a smarter system for your business?</h2>
           <p className="mb-4 leading-8 text-slate-300">
             Syfernetics builds practical websites, automations, and technology systems for small

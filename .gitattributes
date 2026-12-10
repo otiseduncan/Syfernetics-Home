@@ -8,3 +8,5 @@ public/videos/xoduz-speaking-1448x1086.mp4 -filter -diff -merge -text
 public/videos/conductor-demo.mp4 -filter -diff -merge -text
 
 public/videos/cyra-avatar-loop.mp4 -filter -diff -merge -text
+
+public/videos/omega-engineering-study.mp4 -filter -diff -merge -text

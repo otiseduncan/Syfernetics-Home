@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import ButtonLink from '@/components/ButtonLink'
 import CardShell from '@/components/CardShell'
 import PageShell from '@/components/PageShell'
@@ -45,6 +46,10 @@ export default function AboutPage() {
         }
         headingAs="h1"
       >
+                <figure className="relative isolate mb-6 overflow-hidden rounded-2xl border border-cyan-300/20 bg-[#08131f]">
+          <Image src="/images/editorial/omega-inference-proof.webp" alt="Archival Conductor interface and GPU activity from Omega" width={1600} height={1000} sizes="(max-width:1200px) 100vw, 1152px" className="h-auto w-full" />
+          <figcaption className="px-5 py-3 text-sm text-slate-300">Omega engineering archive: two separate recorded views, not a live dashboard.</figcaption>
+        </figure>
         <div className="grid gap-6 md:grid-cols-3">
           {['Small Business Websites', 'Workflow Automation', 'Networking & IT Help'].map((item) => (
             <CardShell key={item} className="p-5 font-semibold text-slate-100">
@@ -73,8 +78,8 @@ export default function AboutPage() {
           </CardShell>
         </div>
 
-        <CardShell className="mt-6 border-teal-300/25 bg-teal-400/10 p-7">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-teal-200">
+        <CardShell className="mt-6 border-cyan-300/25 bg-cyan-400/10 p-7">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-cyan-200">
             Ready to start?
           </p>
           <p className="mb-4 leading-8 text-slate-300">

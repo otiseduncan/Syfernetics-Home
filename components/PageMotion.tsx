@@ -39,7 +39,7 @@ export function AnimatedBackground() {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute bottom-12 right-[-10rem] h-[30rem] w-[30rem] rounded-full bg-emerald-500/25 blur-3xl"
+        className="absolute bottom-12 right-[-10rem] h-[30rem] w-[30rem] rounded-full bg-cyan-500/25 blur-3xl"
       />
 
       <motion.div

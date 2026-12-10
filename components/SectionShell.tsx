@@ -29,7 +29,7 @@ export default function SectionShell({
         {(eyebrow || title || description) && (
           <div className="mb-10 max-w-3xl md:mb-12">
             {eyebrow && (
-              <p className="mb-3 text-sm font-black uppercase tracking-[0.22em] text-teal-300">
+              <p className="mb-3 text-sm font-black uppercase tracking-[0.22em] text-cyan-300">
                 {eyebrow}
               </p>
             )}

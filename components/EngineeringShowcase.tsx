@@ -11,7 +11,7 @@ export default function EngineeringShowcase({ onProject = false }: { onProject?:
       <div className="mb-7 max-w-2xl">
         <p className="font-mono text-xs tracking-[.24em] text-cyan-300">ENGINEERING / OMEGA</p>
         <h2 id="engineering-heading" className="mt-4 text-4xl font-black text-white sm:text-5xl">Intelligence in motion.</h2>
-        <p className="mt-4 leading-7 text-slate-300">A real desktop environment for X, running on the same workstation we use to develop and test it.</p>
+        <p className="mt-4 leading-7 text-slate-300">Hear X answer, then watch the hardware at work. Both views come from real capture on Omega.</p>
       </div>
       <div className="grid gap-5 lg:grid-cols-2">
         <figure className="system-panel overflow-hidden rounded-2xl border">
@@ -33,14 +33,14 @@ export default function EngineeringShowcase({ onProject = false }: { onProject?:
         </figure>
         <figure className="system-panel overflow-hidden rounded-2xl border">
           <div className="aspect-[16/10] bg-black">
-            <video controls playsInline preload="none" poster="/images/archive/gpu-poster.jpg" aria-label="Historical Omega GPU activity during AXIOM development" className="h-full w-full object-contain">
-              <source src="/videos/omega-gpu.mp4" type="video/mp4" />
-              <a href="/videos/omega-gpu.mp4">Download the GPU activity recording</a>
+            <video controls playsInline preload="none" poster="/images/editorial/omega-engineering-study.webp" aria-label="Recorded Conductor and measured Omega GPU activity" className="h-full w-full object-contain">
+              <source src="/videos/omega-engineering-study.mp4" type="video/mp4" />
+              <a href="/videos/omega-engineering-study.mp4">Download the Omega engineering study</a>
             </video>
           </div>
           <figcaption className="border-t border-white/10 p-5">
             <h3 className="text-xl font-bold text-white">Powered by Omega</h3>
-            <p className="mt-2 text-slate-300">Recorded GPU activity from AXIOM development, shown as historical telemetry rather than a current performance benchmark.</p>
+            <p className="mt-2 text-slate-300">A silent 1080p cut pairs actual Conductor footage with device-wide GPU samples from the same session.</p>
           </figcaption>
         </figure>
       </div>
@@ -50,6 +50,17 @@ export default function EngineeringShowcase({ onProject = false }: { onProject?:
           Dec. 10, 2026: NVIDIA-SMI sampled each GPU about twice a second while X and CYRA were on screen and OBS was recording. The chart shows whole-device activity, including rendering and recording. It is not an isolated inference benchmark.
         </figcaption>
       </figure>
+      {onProject && (
+        <details className="group mt-5 rounded-2xl border border-cyan-300/20 bg-slate-950/60 px-5 py-4">
+          <summary className="cursor-pointer font-semibold text-cyan-100">Open the original Task Manager recording from AXIOM development</summary>
+          <figure className="mt-4 max-w-2xl overflow-hidden rounded-xl bg-black">
+            <video controls playsInline preload="none" poster="/images/archive/gpu-poster.jpg" aria-label="Historical Task Manager GPU recording during AXIOM development" className="aspect-video w-full object-contain">
+              <source src="/videos/omega-gpu.mp4" type="video/mp4" />
+            </video>
+            <figcaption className="p-4 text-sm text-slate-300">Historical AXIOM footage. The current Conductor session is shown above.</figcaption>
+          </figure>
+        </details>
+      )}
       {!onProject && (
         <Link href="/projects/x#architecture" className="mt-6 inline-block font-semibold text-cyan-200 underline underline-offset-4">How the system fits together</Link>
       )}

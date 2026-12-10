@@ -1,5 +1,6 @@
 "use client";
 
+import ServiceBlueprint from '@/components/ServiceBlueprint'
 import PhoneLink from '@/components/PhoneLink'
 import { FormEvent, useState } from "react";
 import CardShell from "@/components/CardShell";
@@ -56,13 +57,14 @@ export default function ContactPage() {
         description="Tell me what you want to improve. If you already have a website, you can include its address in your message."
         headingAs="h1"
       >
-        <CardShell className="mb-8 border-teal-300/25 bg-teal-400/10 px-6 py-4">
-          <p className="text-sm font-semibold text-teal-200">
+        <CardShell className="mb-8 border-cyan-300/25 bg-cyan-400/10 px-6 py-4">
+          <p className="text-sm font-semibold text-cyan-200">
             Start with a practical Syfernetics review. You will get a clear next-step recommendation before
             committing to a larger project.
           </p>
         </CardShell>
 
+                <div className="grid gap-5 lg:grid-cols-[1.2fr_.8fr] lg:items-start">
         <CardShell as="div" className="p-6 md:p-8">
         <form onSubmit={handleSubmit}>
           <div className="grid gap-6 md:grid-cols-2">
@@ -80,7 +82,7 @@ export default function ContactPage() {
                 autoComplete="name"
                 maxLength={120}
                 required
-                className="w-full rounded-lg border border-white/10 bg-white px-4 py-3 text-slate-950 placeholder-slate-500 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/30"
+                className="w-full rounded-lg border border-white/10 bg-slate-950 px-4 py-3 text-slate-100 placeholder-slate-400 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/30"
                 placeholder="Your name"
               />
             </div>
@@ -99,7 +101,7 @@ export default function ContactPage() {
                 autoComplete="email"
                 maxLength={254}
                 required
-                className="w-full rounded-lg border border-white/10 bg-white px-4 py-3 text-slate-950 placeholder-slate-500 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/30"
+                className="w-full rounded-lg border border-white/10 bg-slate-950 px-4 py-3 text-slate-100 placeholder-slate-400 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/30"
                 placeholder="you@example.com"
               />
             </div>
@@ -119,7 +121,7 @@ export default function ContactPage() {
               required
               rows={5}
               maxLength={4000}
-              className="w-full rounded-lg border border-white/10 bg-white px-4 py-3 text-slate-950 placeholder-slate-500 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/30"
+              className="w-full rounded-lg border border-white/10 bg-slate-950 px-4 py-3 text-slate-100 placeholder-slate-400 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/30"
               placeholder="Tell me what you want to improve..."
             />
           </div>
@@ -146,22 +148,27 @@ export default function ContactPage() {
         </form>
         </CardShell>
 
+                <aside className="space-y-4">
+          <ServiceBlueprint kind="contact" />
+          <p className="px-1 text-sm leading-6 text-slate-300">Let us know whether you are looking for a new build, a fix, or a demonstration. Describe what a better result would look like.</p>
+        </aside>
+        </div>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <CardShell className="p-4 text-slate-300">
-            <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-teal-300">
+            <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
               Call/Text
             </span>
-            <PhoneLink className="mt-2 block text-lg font-semibold text-slate-100 transition hover:text-teal-100">
+            <PhoneLink className="mt-2 block text-lg font-semibold text-slate-100 transition hover:text-cyan-100">
               478-343-5252
             </PhoneLink>
           </CardShell>
           <CardShell className="p-4 text-slate-300">
-            <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-teal-300">
+            <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
               Email
             </span>
             <a
               href="mailto:otis.duncan@syfernetics.com"
-              className="mt-2 block text-lg font-semibold text-slate-100 transition hover:text-teal-100"
+              className="mt-2 block text-lg font-semibold text-slate-100 transition hover:text-cyan-100"
             >
               otis.duncan@syfernetics.com
             </a>

@@ -1,3 +1,4 @@
+import ServiceBlueprint from '@/components/ServiceBlueprint'
 import type { Metadata } from 'next'
 import ButtonLink from '@/components/ButtonLink'
 import CardShell from '@/components/CardShell'
@@ -126,6 +127,7 @@ export default function FAQPage() {
         description="Straight answers about website projects, workflow tools, business email setup, networking support, and practical IT help."
         headingAs="h1"
       >
+        <ServiceBlueprint className="mb-6" kind="contact" />
         <div className="grid auto-rows-fr gap-6 md:grid-cols-2">
           {faqItems.map((item) => (
             <CardShell key={item.question} className="flex h-full flex-col p-6">

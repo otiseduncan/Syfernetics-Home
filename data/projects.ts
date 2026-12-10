@@ -45,7 +45,7 @@ export const projects: Project[] = [
     category: 'Civic Technology / Digital Journalism',
     description: 'A regional digital news platform focused on public records, community reporting and accessible local government information in Middle Georgia.',
     stack: ['Digital Publishing', 'Cloudflare', 'Public Information'],
-    href: '/projects/baldwin-minute-watch', imageSrc:'/images/archive/BMW-2026-12-09-Baldwin-Page-1-Cinematic.jpg', imageFit:'contain',
+    href: '/projects/baldwin-minute-watch', imageSrc:'/images/editorial/baldwin-minute-watch-newsroom.webp', imageAlt:'Authentic Baldwin and Putnam editions of Baldwin Minute Watch',
     ctaLabel: 'Explore the platform →',
   },
   {
@@ -54,7 +54,7 @@ export const projects: Project[] = [
     category: 'Civic Technology / Data Systems',
     description: 'Fellowship for Open Records and Government Examination: a public-records research system supporting document organization, retrieval and evidence-based reporting.',
     stack: ['Cloudflare Workers', 'D1', 'Document Research'],
-    href: '/projects/1776-forge', imageSrc:'/images/archive/forge-system.svg',
+    href: '/projects/1776-forge', imageSrc:'/images/editorial/1776-forge-records-desk.webp', imageAlt:'Public Baldwin County budget and millage documents',
     ctaLabel: 'Explore FORGE →',
   },
   {

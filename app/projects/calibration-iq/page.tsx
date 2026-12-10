@@ -24,6 +24,25 @@ export default function CalibrationIqPage() {
           <Image src="/images/archive/calibration-iq.svg" width={1200} height={620} className="h-auto w-full" alt="Workflow illustration progressing from production schedules to vehicle documents to task planning" />
           <figcaption className="px-5 py-4 text-sm text-slate-300">Workflow illustration. No customer records are shown.</figcaption>
         </figure>
+        <section className="mt-8 grid items-center gap-6 rounded-2xl border border-cyan-200/20 bg-[#091521] p-5 md:grid-cols-[.85fr_1.15fr] md:p-7">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[.2em] text-cyan-200">From paperwork to repair planning</p>
+            <h2 className="mt-3 text-2xl font-bold text-white">What the team sees</h2>
+            <p className="mt-3 leading-7 text-slate-300">Put the source document, calibration plan, and preparation notes on the same repair order. Missing evidence remains visible.</p>
+          </div>
+          <figure className="overflow-hidden rounded-xl border border-cyan-200/20 bg-slate-950">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-200/15 px-4 py-3">
+              <span className="font-mono text-xs font-semibold tracking-wide text-cyan-200">SAMPLE WORK CARD</span>
+              <span className="rounded-full border border-cyan-200/30 px-3 py-1 text-xs text-slate-200">Planning only</span>
+            </div>
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-3 p-4 text-sm">
+              <dt className="text-slate-400">Source</dt><dd className="text-slate-100">ADAS map attached</dd>
+              <dt className="text-slate-400">Plan</dt><dd className="text-slate-100">Front camera check</dd>
+              <dt className="text-slate-400">Verification</dt><dd className="text-slate-100">Not yet recorded</dd>
+            </dl>
+            <figcaption className="px-4 pb-4 text-xs text-slate-400">Illustrative data, not an actual repair order or service instruction.</figcaption>
+          </figure>
+        </section>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {workflow.map(([title, detail]) => (
             <article className="system-panel rounded-2xl border p-5 sm:p-6" key={title}>

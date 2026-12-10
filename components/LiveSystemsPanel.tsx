@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
@@ -91,7 +91,7 @@ function Icon({
 function FocusBadge({ label }: { label: string }) {
   return (
     <div className="flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-2 text-sm font-semibold text-slate-200">
-      <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_rgba(45,212,191,0.7)]" />
+      <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_rgba(34,211,238,0.7)]" />
       {label}
     </div>
   );
@@ -182,11 +182,11 @@ export default function LiveSystemsPanel() {
             <div className="flex gap-2">
               <span className="h-3 w-3 rounded-full bg-red-400" />
               <span className="h-3 w-3 rounded-full bg-yellow-400" />
-              <span className="h-3 w-3 rounded-full bg-emerald-400" />
+              <span className="h-3 w-3 rounded-full bg-cyan-400" />
             </div>
 
             <div className="ml-auto flex items-center gap-3 text-accent">
-              <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_14px_rgba(45,212,191,0.8)]" />
+              <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_14px_rgba(34,211,238,0.8)]" />
               <Icon type="pulse" className="h-4 w-4" />
               <span className="text-xs font-bold uppercase tracking-[0.25em] text-slate-100">
                 Live Systems
@@ -324,7 +324,7 @@ export default function LiveSystemsPanel() {
                   </motion.p>
 
                   <p className="mt-4 text-sm leading-6 text-slate-400">
-                    <span className="mr-2 inline-block h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.65)]" />
+                    <span className="mr-2 inline-block h-2.5 w-2.5 rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.65)]" />
                     {data.repoProjects} repos tracked
                     <br />
                     <span className="ml-5">{data.liveProjects} live builds</span>
@@ -364,7 +364,7 @@ export default function LiveSystemsPanel() {
 
               <p className="text-xs text-slate-400">
                 Updated {updatedTime}
-                <span className="ml-3 inline-block h-2 w-2 rounded-full bg-accent shadow-[0_0_12px_rgba(45,212,191,0.75)]" />
+                <span className="ml-3 inline-block h-2 w-2 rounded-full bg-accent shadow-[0_0_12px_rgba(34,211,238,0.75)]" />
               </p>
             </div>
 
@@ -383,7 +383,7 @@ export default function LiveSystemsPanel() {
                       key={quality}
                       className="relative overflow-hidden rounded-xl border border-white/10 bg-[#051427]/80 p-3 text-center text-slate-100"
                     >
-                      <div className="absolute inset-x-8 bottom-0 h-px bg-accent shadow-[0_0_14px_rgba(45,212,191,0.65)]" />
+                      <div className="absolute inset-x-8 bottom-0 h-px bg-accent shadow-[0_0_14px_rgba(34,211,238,0.65)]" />
 
                       <div className="flex items-center justify-center gap-2 text-sm font-semibold">
                         <span className="text-accent">

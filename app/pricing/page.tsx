@@ -1,4 +1,6 @@
+import ServiceBlueprint from '@/components/ServiceBlueprint'
 import type { Metadata } from 'next'
+import ButtonLink from '@/components/ButtonLink'
 import CardShell from '@/components/CardShell'
 import ClickableCard from '@/components/ClickableCard'
 import PageShell from '@/components/PageShell'
@@ -32,23 +34,24 @@ export default function PricingPage() {
             <ClickableCard
               key={pkg.name}
               href={pkg.href}
-              className={`flex h-full flex-col p-6 ${pkg.featured ? 'border-teal-300/50 bg-teal-400/10 ring-1 ring-teal-300/30' : ''}`}
+              className={`flex h-full flex-col p-6 ${pkg.featured ? 'border-cyan-300/50 bg-cyan-400/10 ring-1 ring-cyan-300/30' : ''}`}
               ariaLabel={`Open ${pkg.name} package details`}
             >
-              <h2 className="mb-1 text-xl font-bold text-white transition-colors group-hover:text-teal-100">
+              <ServiceBlueprint kind={pkg.href.split('/').pop() ?? ''} compact className="mb-4" />
+              <h2 className="mb-1 text-xl font-bold text-white transition-colors group-hover:text-cyan-100">
                 {pkg.name}
               </h2>
-              <p className="mb-3 font-semibold text-teal-300">{pkg.price}</p>
+              <p className="mb-3 font-semibold text-cyan-300">{pkg.price}</p>
               <p className="mb-4 text-sm leading-7 text-slate-300">{pkg.description}</p>
               <ul className="space-y-2">
                 {pkg.includes.map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm text-slate-300">
-                    <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-teal-300" />
+                    <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-cyan-300" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-auto pt-5 text-sm font-semibold text-teal-300 transition-colors group-hover:text-teal-100">
+              <p className="mt-auto pt-5 text-sm font-semibold text-cyan-300 transition-colors group-hover:text-cyan-100">
                 View related service →
               </p>
             </ClickableCard>
@@ -61,6 +64,7 @@ export default function PricingPage() {
             These packages define a practical starting point. If your scope is larger, more custom, or
             needs ongoing support, Syfernetics will outline the next step before work begins.
           </p>
+          <div className="mt-5"><ButtonLink href="/contact">Talk through your scope</ButtonLink></div>
         </CardShell>
       </SectionShell>
     </PageShell>

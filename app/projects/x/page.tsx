@@ -48,7 +48,7 @@ export default function XPage() {
             <p className="my-5 max-w-md leading-8 text-slate-300">X Omni is our research into an assistant that can converse, interpret what it sees, and work with tools. Conductor is the desktop environment used to develop X. CYRA is the face you see on screen.</p>
             <div className="flex flex-wrap gap-3">
               <ButtonLink href="#engineering">See Conductor</ButtonLink>
-              <ButtonLink href="/contact" variant="secondary">Discuss an AI project</ButtonLink>
+              <ButtonLink href="/contact" variant="secondary">Request a demo or discuss a project</ButtonLink>
             </div>
           </div>
           <figure className="system-panel overflow-hidden rounded-2xl border">
@@ -61,6 +61,21 @@ export default function XPage() {
       <section id="architecture" className="mx-auto my-16 max-w-6xl scroll-mt-24">
         <p className="font-mono text-xs tracking-[.24em] text-cyan-300">SYSTEM / ARCHITECTURE</p>
         <h2 className="my-5 text-4xl font-black text-white">What’s running underneath</h2>
+        <div className="system-panel mb-5 grid gap-3 overflow-hidden rounded-2xl border p-4 sm:grid-cols-3 sm:p-6" aria-label="How Conductor connects user interaction, local inference and approved tools">
+          {[
+            ['01', 'Interface', 'Voice, text and CYRA', 'M16 43h12l7-12 9 26 7-16h17 M15 16h53v48H15z'],
+            ['02', 'Inference', 'Model running on Omega', 'M28 30h29v28H28z M34 24v-9 M42 24v-9 M51 24v-9 M34 64v9 M42 64v9 M51 64v9 M22 34h-9 M22 42h-9 M22 51h-9 M62 34h9 M62 42h9 M62 51h9'],
+            ['03', 'Workspace', 'Tools with permissions', 'M20 24h44v40H20z M20 34h44 M29 44l6 5-6 5 M43 54h13'],
+          ].map(([id, label, note, drawing]) => (
+            <div key={id} className="flex items-center gap-3 rounded-xl border border-cyan-300/15 bg-slate-950/70 p-3">
+              <svg viewBox="0 0 84 84" width="70" height="70" aria-hidden="true" className="shrink-0 text-cyan-200">
+                <circle cx="42" cy="42" r="39" fill="#0b2433" />
+                <path d={drawing} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <div><p className="font-mono text-xs text-cyan-300">{id}</p><p className="font-bold text-white">{label}</p><p className="text-xs leading-5 text-slate-300">{note}</p></div>
+            </div>
+          ))}
+        </div>
         <div className="grid items-start gap-4 md:grid-cols-3">
           {layers.map(([name, title, description]) => (
             <details key={name} className="system-panel group rounded-2xl border">
