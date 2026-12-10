@@ -1,3 +1,4 @@
+import CyraHeroMotion from '@/components/CyraHeroMotion'
 import EngineeringShowcase from '@/components/EngineeringShowcase'
 import WorkShowcase from '@/components/WorkShowcase'
 import Image from 'next/image'
@@ -92,6 +93,7 @@ export default function HomePage() {
           </div>
           <div className="relative aspect-[4/3] min-h-[19rem] overflow-hidden lg:aspect-[5/4]">
             <Image src="/images/archive/conductor-desktop.webp" alt="CYRA in the actual Conductor desktop interface" fill priority sizes="(max-width: 1024px) 100vw, 56vw" className="object-cover object-[50%_43%]" />
+            <CyraHeroMotion />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#03070d] via-transparent to-transparent" />
             <div className="absolute bottom-5 left-6 sm:bottom-8 sm:left-8">
               <p className="font-mono text-xs tracking-[.16em] text-cyan-300">FLAGSHIP RESEARCH / REAL INTERFACE</p>

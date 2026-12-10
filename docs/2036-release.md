@@ -25,3 +25,7 @@ For the reproducible viewport, video, and contact UI pass, open the preview in a
     npx --package @playwright/cli playwright-cli -s=syfer2036 close
 
 The browser probe intercepts the contact POST. It does not send a real message.
+
+## New capture
+
+The 23.6-second demo and nine-second silent CYRA crop derive from the Dec. 10 1920×1080 OBS take, with browser chrome cropped out. The telemetry chart summarizes the contemporaneous device-wide samples and is not an inference-only benchmark. The downloadable demo includes app audio and English captions. No actual customer information or access details are included.

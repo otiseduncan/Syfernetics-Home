@@ -28,7 +28,7 @@ export default function EngineeringShowcase({ onProject = false }: { onProject?:
           </div>
           <figcaption className="border-t border-white/10 p-5">
             <h3 className="text-xl font-bold text-white">Inside Conductor</h3>
-            <p className="mt-2 text-slate-300">{hasDemo ? 'Recorded development build showing X and the CYRA avatar. This is a demonstration, not a public product release.' : 'Actual development interface for X and the CYRA avatar. A still image, not a live demo.'}</p>
+            <p className="mt-2 text-slate-300">{hasDemo ? 'Recorded development build showing X and the CYRA avatar. This is a demonstration, not a public product release. Inference runs on Omega; tools may still need a network connection.' : 'Actual development interface for X and the CYRA avatar. A still image, not a live demo.'}</p>
           </figcaption>
         </figure>
         <figure className="system-panel overflow-hidden rounded-2xl border">
@@ -44,6 +44,12 @@ export default function EngineeringShowcase({ onProject = false }: { onProject?:
           </figcaption>
         </figure>
       </div>
+      <figure className="system-panel mt-5 overflow-hidden rounded-2xl border">
+        <Image src="/images/omega-conductor-telemetry.svg" width={1100} height={430} unoptimized alt="One minute of measured Omega GPU utilization during the Conductor demo. RTX 5060 Ti peaked at 94%; RTX 5060 peaked at 74%." className="h-auto w-full" />
+        <figcaption className="border-t border-white/10 p-5 text-sm leading-6 text-slate-300">
+          Dec. 10, 2026: NVIDIA-SMI sampled each GPU about twice a second while X and CYRA were on screen and OBS was recording. The chart shows whole-device activity, including rendering and recording. It is not an isolated inference benchmark.
+        </figcaption>
+      </figure>
       {!onProject && (
         <Link href="/projects/x#architecture" className="mt-6 inline-block font-semibold text-cyan-200 underline underline-offset-4">How the system fits together</Link>
       )}
