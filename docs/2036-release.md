@@ -1,0 +1,19 @@
+# Syfernetics 2036 release
+
+This release continues the existing Next.js site and retains the canonical domain, service landing pages, and legacy redirects.
+
+## Media
+
+- The Conductor desktop still is a real capture of CYRA. Current demo footage is shown only when a reviewed MP4 is present.
+- The Omega GPU recording is historical AXIOM activity, not a fresh benchmark or a claim about Conductor load. It is silent.
+- AXIOM: Beyond the Prompt is an approved archival trailer, not the full documentary. It combines studio-presenter footage, conceptual diagrams, and real prototype footage with burned-in captions.
+- Renderer and Xoduz excerpts are labeled archival and silent. The legacy Xoduz media route now serves the cropped visualization without tabs, chats, or system controls. The original remains in the repository history and was backed up before editing.
+- Baldwin Minute Watch front pages are original public editions. The FORGE and Calibration IQ graphics are conceptual diagrams; they do not expose databases, credentials, repair orders, or customer information.
+
+## Release check
+
+1. Use the exact committed revision from a clean checkout. Do not deploy untracked working files or production-test recordings.
+2. Run the Phase A and B SEO validation scripts, then run the production build.
+3. Start the build at 127.0.0.1:3041, then run `node scripts/smoke-2036.mjs`. Set REQUIRE_CONDUCTOR_DEMO=1 when the reviewed current MP4 is included.
+4. Check the mobile navigation, all contact fields, the architecture disclosures and video playback in browser. Do not send an unsolicited test inquiry.
+5. Publish via the existing Syfernetics deployment. On the public endpoint, rerun `node scripts/smoke-2036.mjs https://www.syfernetics.com`, verify the deployment identifies the expected SHA, and check browser playback.

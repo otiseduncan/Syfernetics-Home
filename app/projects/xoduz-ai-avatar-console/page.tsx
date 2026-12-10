@@ -1,3 +1,4 @@
+import ArchiveStrip from '@/components/ArchiveStrip'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import ButtonLink from '@/components/ButtonLink'
@@ -13,14 +14,14 @@ const socialImageUrl = `https://www.syfernetics.com${displayImagePath}`
 export const metadata: Metadata = {
   title: 'Xoduz AI Avatar Console | Local AI Interface & Workflow System',
   description:
-    'An active Syfernetics proof-of-capability project showing a local-first AI assistant console with avatar presentation, voice workflow planning, memory organization, runtime checks, and practical business automation architecture.',
+    'An early Syfernetics proof-of-capability project showing a local-first AI assistant console with avatar presentation, voice workflow planning, memory organization, runtime checks, and practical business automation architecture.',
   alternates: {
     canonical: pageUrl,
   },
   openGraph: {
     title: 'Xoduz AI Avatar Console | Local AI Interface & Workflow System',
     description:
-      'An active Syfernetics proof-of-capability project showing a local-first AI assistant console with avatar presentation, voice workflow planning, memory organization, runtime checks, and practical business automation architecture.',
+      'An early Syfernetics proof-of-capability project showing a local-first AI assistant console with avatar presentation, voice workflow planning, memory organization, runtime checks, and practical business automation architecture.',
     url: pageUrl,
     type: 'website',
     images: [{ url: socialImageUrl }],
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Xoduz AI Avatar Console | Local AI Interface & Workflow System',
     description:
-      'An active Syfernetics proof-of-capability project showing a local-first AI assistant console with avatar presentation, voice workflow planning, memory organization, runtime checks, and practical business automation architecture.',
+      'An early Syfernetics proof-of-capability project showing a local-first AI assistant console with avatar presentation, voice workflow planning, memory organization, runtime checks, and practical business automation architecture.',
     images: [socialImageUrl],
   },
 }
@@ -56,7 +57,7 @@ const buildPreviewMedia: BuildPreviewMedia[] = [
   {
     title: 'Xoduz build preview',
     description:
-      'Recent build previews show Xoduz moving from concept into a working local assistant console, including avatar presentation, voice-response timing, workflow planning, and memory-system architecture.',
+      'A cropped, silent excerpt from an original Xoduz screen recording shows how the early orb rendered during an assistant session. Current Conductor capabilities are shown separately.',
     src: '/videos/xoduz-speaking-1448x1086.mp4',
     poster: previewArtPath,
     status: 'ready',
@@ -125,9 +126,9 @@ export default function XoduzAiAvatarConsolePage() {
         </SectionShell>
 
         <SectionShell
-          eyebrow="Video Proof / Build Preview"
-          title="Video Proof / Build Preview"
-          description="Recent build previews show Xoduz moving from concept into a working local assistant console, including avatar presentation, voice-response timing, workflow planning, and memory-system architecture."
+          eyebrow="Archive / Build Preview"
+          title="Archive / Build Preview"
+          description="A cropped, silent excerpt from an original Xoduz screen recording shows how the early orb rendered during an assistant session. Current Conductor capabilities are shown separately."
         >
           <div className="grid gap-6 lg:grid-cols-2">
             {buildPreviewMedia.map((media) => (
@@ -146,8 +147,9 @@ export default function XoduzAiAvatarConsolePage() {
                     <video
                       controls
                       playsInline
+                      preload="none"
                       poster={media.poster}
-                      className="aspect-video w-full rounded-lg bg-black object-cover"
+                      className="aspect-video w-full rounded-lg bg-black object-contain"
                     >
                       <source src={media.src} />
                     </video>
@@ -225,6 +227,6 @@ export default function XoduzAiAvatarConsolePage() {
           <ButtonLink href="/contact">Contact Syfernetics</ButtonLink>
         </CardShell>
       </SectionShell>
-    </PageShell>
+    <ArchiveStrip/></PageShell>
   )
 }

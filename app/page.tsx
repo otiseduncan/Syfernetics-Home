@@ -1,10 +1,10 @@
-import PhoneLink from '@/components/PhoneLink'
-import Link from 'next/link'
+import EngineeringShowcase from '@/components/EngineeringShowcase'
+import WorkShowcase from '@/components/WorkShowcase'
+import Image from 'next/image'
 import ButtonLink from '@/components/ButtonLink'
 import CardShell from '@/components/CardShell'
 import ClickableCard from '@/components/ClickableCard'
 import PageShell from '@/components/PageShell'
-import ProjectGrid from '@/components/ProjectGrid'
 import SectionShell from '@/components/SectionShell'
 import { homepageServiceCards, pricingPackages } from '@/lib/siteConfig'
 
@@ -75,74 +75,34 @@ const serviceAreas = [
 export default function HomePage() {
   return (
     <PageShell className="pt-8 md:pt-10">
-      <section className="py-10 md:py-12">
-        <div className="mx-auto grid w-full max-w-6xl gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
-          <div>
-            <p className="mb-4 text-sm font-black uppercase tracking-[0.22em] text-teal-300">
-              Based in Milledgeville, GA • Serving Central Georgia
-            </p>
-            <h1 className="text-balance text-4xl font-black leading-tight tracking-tight text-white md:text-6xl">
-              Websites and workflow automation for Central Georgia service businesses.
+      <section className="hero-grid relative isolate mx-auto max-w-[90rem] overflow-hidden rounded-[2rem] border border-cyan-300/20 bg-[#03070d] shadow-[0_0_80px_rgba(34,211,238,.12)]">
+        <div className="grid lg:grid-cols-[.9fr_1.1fr] lg:items-center">
+          <div className="relative z-10 p-6 sm:p-10 xl:p-16">
+            <p className="font-mono text-xs tracking-[.22em] text-cyan-300">SYFERNETICS / CENTRAL GEORGIA</p>
+            <h1 className="mt-6 text-4xl font-black leading-[.98] tracking-tighter text-white sm:text-6xl xl:text-7xl">
+              The future is <span className="text-cyan-300">under construction.</span>
             </h1>
-            <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">
-              Based in Milledgeville, we help repair shops, contractors, and other service teams make it easier for customers to call, request a quote, and get a response.
+            <p className="mt-5 max-w-lg text-base leading-7 text-slate-300 sm:text-lg">
+              We build business websites, automate real workflows, and research what AI can do on our own hardware. Meet X, the latest result of that work.
             </p>
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-              <ButtonLink href="/contact">Request a free 20-minute review</ButtonLink>
-              <PhoneLink className="inline-flex items-center py-3 font-semibold text-teal-200 hover:underline">Call 478-343-5252</PhoneLink>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <ButtonLink href="/projects/x">Meet X</ButtonLink>
+              <ButtonLink href="/contact" variant="secondary">Start a project</ButtonLink>
             </div>
-            <Link href="/website-design-milledgeville-ga" className="mt-4 inline-block text-sm font-semibold text-teal-200 underline underline-offset-4">Milledgeville web design and website refreshes</Link>
           </div>
-
-          <CardShell className="group relative p-0">
-            <div className="relative flex w-full items-center justify-center bg-[radial-gradient(circle_at_top,rgba(34,211,238,0.2),rgba(2,6,23,0.96)_58%)] p-4 sm:p-6 lg:p-7">
-              <div className="min-w-0 w-full rounded-xl border border-cyan-300/20 bg-slate-900/75 p-5 sm:p-6 lg:p-7">
-                <p className="text-xs font-black uppercase tracking-[0.22em] text-cyan-300">Featured service</p>
-                <h2 className="mt-3 text-2xl font-black leading-tight text-white md:text-[1.9rem]">
-                  Website refreshes from $500
-                </h2>
-                <p className="mt-3 text-sm leading-6 text-slate-300">
-                  Keep the parts of your site that work. We can clarify your services, clean up the mobile layout, and make it easier for customers to get in touch.
-                </p>
-
-                <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-                  <div className="rounded-lg border border-white/10 bg-slate-950/60 p-3">
-                    <p className="text-sm font-bold text-white">Website clarity</p>
-                    <p className="mt-1 text-xs leading-5 text-slate-300">Show what you do and where you work.</p>
-                  </div>
-                  <div className="rounded-lg border border-white/10 bg-slate-950/60 p-3">
-                    <p className="text-sm font-bold text-white">Quote requests</p>
-                    <p className="mt-1 text-xs leading-5 text-slate-300">Give customers a clear way to ask for an estimate.</p>
-                  </div>
-                  <div className="rounded-lg border border-white/10 bg-slate-950/60 p-3">
-                    <p className="text-sm font-bold text-white">Mobile contact</p>
-                    <p className="mt-1 text-xs leading-5 text-slate-300">Make your phone number easy to find and tap.</p>
-                  </div>
-                </div>
-
-                <div className="mt-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-                  <Link href="/services/website-refresh" className="py-2 font-semibold text-teal-200 underline underline-offset-4">See what a refresh includes</Link>
-                  <p className="text-xs font-semibold uppercase leading-5 tracking-[0.14em] text-cyan-200 md:text-right">
-                    For Central Georgia small businesses
-                  </p>
-                </div>
-
-                <p className="mt-4 text-xs leading-5 text-slate-400">
-                  Final pricing depends on the scope of the refresh.
-                </p>
-              </div>
+          <div className="relative aspect-[4/3] min-h-[19rem] overflow-hidden lg:aspect-[5/4]">
+            <Image src="/images/archive/conductor-desktop.webp" alt="CYRA in the actual Conductor desktop interface" fill priority sizes="(max-width: 1024px) 100vw, 56vw" className="object-cover object-[50%_43%]" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#03070d] via-transparent to-transparent" />
+            <div className="absolute bottom-5 left-6 sm:bottom-8 sm:left-8">
+              <p className="font-mono text-xs tracking-[.16em] text-cyan-300">FLAGSHIP RESEARCH / REAL INTERFACE</p>
+              <p className="mt-1 text-3xl font-black text-white sm:text-4xl">X / Conductor</p>
+              <p className="text-sm text-slate-300">Featuring the CYRA avatar</p>
             </div>
-          </CardShell>
+          </div>
         </div>
       </section>
-
-      <SectionShell eyebrow="Selected work" title="A clearer website for a mobile automotive service">
-        <CardShell className="p-6 md:p-7">
-          <p className="max-w-3xl leading-7 text-slate-300">For FUZE Boxx, we organized mobile diagnostics and ADAS services so repair shops could see what the business offers and how to reach it.</p>
-          <Link href="/website-design-milledgeville-ga#fuze-boxx" className="mt-4 inline-block font-semibold text-teal-200 underline underline-offset-4">See the FUZE Boxx project</Link>
-        </CardShell>
-      </SectionShell>
-
+      <EngineeringShowcase />
+      <WorkShowcase />
       <SectionShell
         eyebrow="Services"
         title="Practical digital services for small business owners"
@@ -203,15 +163,6 @@ export default function HomePage() {
             </ClickableCard>
           ))}
         </div>
-      </SectionShell>
-
-      <SectionShell
-        eyebrow="Featured technology & innovation"
-        title="See the technology we build"
-        description="Explore AXIOM, our local AI research project, Baldwin Minute Watch and 1776 FORGE, alongside business websites and workflow software. Experimental projects are demonstrations of development work, not promises of production-ready capabilities."
-      >
-        <ProjectGrid limit={6} />
-        <div className="mt-6"><ButtonLink href="/projects" variant="secondary">View All Projects</ButtonLink></div>
       </SectionShell>
 
       <SectionShell

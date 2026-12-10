@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import type { Metadata } from 'next'
 import ButtonLink from '@/components/ButtonLink'
 import CardShell from '@/components/CardShell'
@@ -148,6 +149,6 @@ export default function ServicesPage() {
           </p>
         </CardShell>
       </SectionShell>
-    </PageShell>
+    <section className="mx-auto my-12 max-w-6xl"><h2 className="mb-6 text-3xl font-black text-white">Selected digital experiences</h2><div className="grid gap-5 md:grid-cols-3">{["fuze-boxx-website","soggy-doggy-website","katiebugs-country-kitchen"].map(name=><div key={name} className="relative aspect-video overflow-hidden rounded-xl border border-cyan-300/20"><Image src={"/images/projects/"+name+".png"} alt={name.replaceAll("-"," ")+" website preview"} fill sizes="(max-width:768px) 100vw,33vw" className="object-contain"/></div>)}</div></section></PageShell>
   )
 }

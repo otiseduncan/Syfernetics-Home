@@ -12,7 +12,7 @@ export default function CardShell({
   as: Component = 'article',
 }: CardShellProps) {
   return (
-    <Component className={`rounded-2xl border border-white/10 bg-card/70 shadow-soft backdrop-blur-xl ${className}`}>
+    <Component className={`system-panel rounded-2xl border border-white/10 bg-card/70 shadow-soft backdrop-blur-xl ${className}`}>
       {children}
     </Component>
   )

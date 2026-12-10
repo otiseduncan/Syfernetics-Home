@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import PageShell from '@/components/PageShell'
@@ -26,7 +27,7 @@ export default function ProjectPage() {
   return (
     <PageShell>
       <SectionShell eyebrow="Civic technology · Public records" title="1776 FORGE" description={description} headingAs="h1">
-        <CardShell className="border-teal-300/25 bg-teal-400/5 p-6 md:p-8">
+        <figure className="mb-8 overflow-hidden rounded-2xl border border-cyan-300/20"><Image src="/images/archive/forge-system.svg" alt="Illustrated FORGE public records research workflow" width={1200} height={650} className="h-auto w-full"/><figcaption className="p-4 text-sm text-slate-300">Conceptual workflow illustration, not a live dashboard.</figcaption></figure><CardShell className="border-teal-300/25 bg-teal-400/5 p-6 md:p-8">
           <p className="text-xs font-bold uppercase tracking-widest text-teal-300">Technology case study</p>
           <h2 className="mt-3 text-2xl font-bold text-white">What we are building</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">

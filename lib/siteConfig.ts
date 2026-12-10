@@ -62,7 +62,7 @@ export type PricingPackage = {
 }
 
 export const topLevelPages: TopNavItem[] = [
-  { label: 'Home', href: '/' },
+  { label: 'Home', href: '/' }, { label: 'Discover X', href: '/projects/x' },
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
   { label: 'Pricing', href: '/pricing' },

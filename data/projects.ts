@@ -1,4 +1,4 @@
-﻿export type Project = {
+export type Project = {
   slug: string
   title: string
   category: string
@@ -17,13 +17,26 @@
 }
 
 export const projects: Project[] = [
+  {slug:'x',title:'X / Conductor',category:'AI Research',description:'The evolution of our local-first assistant and digital human research.',stack:['Local AI','Voice','Agent Orchestration'],href:'/projects/x',imageSrc:'/images/archive/conductor-desktop.webp',imageAlt:'CYRA in the Conductor desktop interface',ctaLabel:'Meet X'},
+  {
+    slug: 'calibration-iq',
+    title: 'Calibration IQ',
+    category: 'Automotive Operations / Workflow Engineering',
+    description: 'A repair-order workflow for production schedules, vehicle documents and ADAS calibration planning.',
+    stack: ['Repair Operations', 'Document Workflows', 'ADAS'],
+    href: '/projects/calibration-iq',
+    imageSrc: '/images/archive/calibration-iq.svg',
+    imageAlt: 'Illustrated Calibration IQ workflow',
+    imageFit: 'contain',
+    ctaLabel: 'Explore Calibration IQ',
+  },
   {
     slug: 'axiom',
     title: 'AXIOM',
     category: 'Artificial Intelligence / Research & Development',
-    description: 'An experimental local-first AI assistant exploring voice interaction, persistent memory, research tools and computer-assisted workflows on consumer hardware.',
+    description: 'An earlier experimental local-first AI assistant that explored voice interaction, persistent memory, research tools and computer-assisted workflows on consumer hardware.',
     stack: ['Local AI', 'Agent Workflows', 'Voice', 'Research'],
-    href: '/projects/axiom',
+    href: '/projects/axiom', imageSrc: '/images/x-full-body.webp', imageAlt: 'AXIOM X avatar research render',
     ctaLabel: 'Explore AXIOM →',
   },
   {
@@ -32,7 +45,7 @@ export const projects: Project[] = [
     category: 'Civic Technology / Digital Journalism',
     description: 'A regional digital news platform focused on public records, community reporting and accessible local government information in Middle Georgia.',
     stack: ['Digital Publishing', 'Cloudflare', 'Public Information'],
-    href: '/projects/baldwin-minute-watch',
+    href: '/projects/baldwin-minute-watch', imageSrc:'/images/archive/BMW-2026-12-09-Baldwin-Page-1-Cinematic.jpg', imageFit:'contain',
     ctaLabel: 'Explore the platform →',
   },
   {
@@ -41,7 +54,7 @@ export const projects: Project[] = [
     category: 'Civic Technology / Data Systems',
     description: 'Fellowship for Open Records and Government Examination: a public-records research system supporting document organization, retrieval and evidence-based reporting.',
     stack: ['Cloudflare Workers', 'D1', 'Document Research'],
-    href: '/projects/1776-forge',
+    href: '/projects/1776-forge', imageSrc:'/images/archive/forge-system.svg',
     ctaLabel: 'Explore FORGE →',
   },
   {
@@ -49,7 +62,7 @@ export const projects: Project[] = [
     title: 'Xoduz AI Avatar Console',
     category: 'Local AI / Web App / Workflow System',
     description:
-      'An active local-first AI assistant console prototype with chat, voice/avatar presentation, memory planning, runtime checks, and workflow automation architecture — built as a Syfernetics proof-of-capability project.',
+      'An early local-first AI assistant console prototype with chat, voice/avatar presentation, memory planning, runtime checks, and workflow automation architecture — built as a Syfernetics proof-of-capability project.',
     stack: ['Local AI', 'Web App', 'Workflow Automation', 'UI/UX'],
     href: '/projects/xoduz-ai-avatar-console',
     ctaLabel: 'View project details →',

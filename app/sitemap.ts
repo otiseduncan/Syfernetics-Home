@@ -1,4 +1,4 @@
-﻿import type { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next'
 import { sitemapRoutes } from '@/lib/siteConfig'
 
 const localSeoRoutes = [
@@ -11,7 +11,7 @@ const localSeoRoutes = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = 'https://www.syfernetics.com'
-  const routes = Array.from(new Set([...sitemapRoutes, ...localSeoRoutes]))
+  const routes = Array.from(new Set([...sitemapRoutes, ...localSeoRoutes, '/projects/x', '/projects/calibration-iq']))
 
   return routes.map((route) => ({
     url: base + route,

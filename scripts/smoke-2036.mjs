@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict'
+
+const base = process.argv[2] ?? 'http://127.0.0.1:3041'
+const target = new URL(base)
+const local = ['127.0.0.1', 'localhost'].includes(target.hostname)
+const canonicalHost = 'https://www.syfernetics.com'
+const mustInclude = [
+  '/', '/projects/x', '/projects/calibration-iq', '/projects/axiom',
+  '/projects/1776-forge', '/projects/baldwin-minute-watch', '/services',
+  '/pricing', '/contact', '/website-design-milledgeville-ga',
+  '/website-design-macon-ga', '/website-design-warner-robins-ga',
+]
+const get = (path, options) => fetch(new URL(path, base), options)
+const sitemap = await get('/sitemap.xml')
+assert.equal(sitemap.status, 200)
+const xml = await sitemap.text()
+const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]))
+assert.equal(new Set(urls.map((u) => u.href)).size, urls.length, 'Sitemap has duplicate URLs')
+assert(urls.every((u) => u.origin === canonicalHost), 'Sitemap changed canonical host')
+for (const path of mustInclude) assert(urls.some((u) => u.pathname === path), 'Missing sitemap entry: ' + path)
+const foundMedia = new Set()
+for (const { pathname } of urls) {
+  const res = await get(pathname)
+  assert.equal(res.status, 200, pathname)
+  const html = await res.text()
+  assert.match(html, /<main[\s>]/, pathname + ' has no main region')
+  assert.match(html, /<h1[\s>]/, pathname + ' has no primary heading')
+  assert(html.includes('brand-shell'), pathname + ' has no shared design shell')
+  assert(html.includes(`rel="canonical" href="${canonicalHost}${pathname}"`), pathname + ' changed its canonical URL')
+  for (const [, media] of html.matchAll(/src="(\/videos\/[^"]+\.mp4)"/g)) foundMedia.add(media)
+}
+const home = await (await get('/')).text()
+assert(home.includes('CYRA') && home.includes('/projects/calibration-iq'), 'Missing flagship or project link')
+const x = await (await get('/projects/x')).text()
+assert(x.includes('id="architecture"') && x.includes('<details'), 'Missing architecture explorer')
+assert(x.includes('/videos/evolution-of-x.mp4'), 'Missing archive trailer')
+if (process.env.REQUIRE_CONDUCTOR_DEMO) assert(x.includes('/videos/conductor-demo.mp4'), 'Missing approved demonstration')
+for (const path of foundMedia) {
+  const res = await get(path, {headers:{Range:'bytes=0-31'}})
+  assert.equal(res.status, 206, path + ' failed byte range')
+  assert.match(res.headers.get('content-type') ?? '', /^video\/mp4/i, path)
+  await res.arrayBuffer()
+}
+for (const [oldPath, newPath] of [
+  ['/founders','/about'], ['/privacy-policy','/privacy'],
+  ['/services/business-email','/services/business-email-setup'],
+  ['/services/networking','/services/networking-wifi'],
+  ['/projects/exodus-ai-avatar-console','/projects/xoduz-ai-avatar-console'],
+]) {
+  const res = await get(oldPath,{redirect:'manual'})
+  assert([301,308].includes(res.status), oldPath + ' lost its permanent redirect')
+  assert.equal(new URL(res.headers.get('location'),base).pathname,newPath)
+}
+assert.equal((await get('/blog')).status, 410, 'Retired blog must remain HTTP 410')
+const contact = await (await get('/contact')).text()
+assert(contact.includes('type="email"') && contact.includes('mailto:'), 'Contact controls or fallback missing')
+if (local) {
+  const invalid = await get('/api/contact', {
+    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'not-an-email'}),
+  })
+  assert.equal(invalid.status,400,'Contact validation did not reject malformed submission')
+}
+console.log(`PASS: ${urls.length} routes, ${foundMedia.size} video byte ranges, 5 permanent redirects, 1 retired page, contact ${local ? 'form and validation' : 'form'}.`)

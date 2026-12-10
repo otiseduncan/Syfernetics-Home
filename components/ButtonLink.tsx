@@ -15,7 +15,7 @@ export function getButtonClassName(variant: 'primary' | 'secondary' = 'primary')
 
   const variantClasses =
     variant === 'primary'
-      ? 'bg-teal-400 text-slate-950 hover:-translate-y-1 hover:bg-teal-300'
+      ? 'bg-cyan-300 text-slate-950 hover:-translate-y-1 hover:bg-cyan-200'
       : 'border border-white/15 bg-white/5 text-slate-100 hover:-translate-y-1 hover:border-cyan-300/60 hover:bg-white/10'
 
   return `${baseClasses} ${variantClasses}`

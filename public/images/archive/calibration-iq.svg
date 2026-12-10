@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" fill="none">
+  <defs>
+    <radialGradient id="glow"><stop stop-color="#164960"/><stop offset="1" stop-color="#03070d"/></radialGradient>
+    <linearGradient id="beam" x2="1" y2="1"><stop stop-color="#67e8f9"/><stop offset="1" stop-color="#4f6985"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#c5dbe9" opacity=".12"/></pattern>
+  </defs>
+  <rect width="1200" height="620" fill="url(#glow)"/>
+  <rect x="28" y="28" width="1144" height="564" rx="20" fill="url(#grid)" stroke="#2a4a58"/>
+  <path d="M100 330H1100M600 116V510" stroke="#67e8f9" opacity=".25" stroke-dasharray="6 9"/>
+  <g stroke="#67e8f9" opacity=".42">
+    <ellipse cx="600" cy="330" rx="260" ry="135"/><ellipse cx="600" cy="330" rx="228" ry="110"/>
+    <path d="M302 330H367m466 0h65"/>
+  </g>
+  <g fill="#102635" stroke="url(#beam)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M417 352l17-43a28 28 0 0120-17l46-13 33-36h130l45 36 49 14a28 28 0 0120 19l8 40Z"/>
+    <path d="M506 280h195m-99-35v35m-125 21h29m184 0h38"/>
+    <circle cx="505" cy="353" r="30" fill="#0a131c"/><circle cx="705" cy="353" r="30" fill="#0a131c"/>
+    <circle cx="505" cy="353" r="11"/><circle cx="705" cy="353" r="11"/>
+    <rect x="131" y="278" width="119" height="103" rx="12"/>
+    <path d="M151 310h80m-80 25h80m-80 25h44"/>
+    <rect x="950" y="278" width="119" height="103" rx="12"/>
+    <path d="M969 312l7 7 12-13m-19 40 7 7 12-13m11-24h46m-46 34h46"/>
+  </g>
+  <g fill="#c6f4ff" font-family="system-ui,sans-serif" font-weight="600">
+    <text x="77" y="108" font-size="42">CALIBRATION IQ</text>
+    <text x="80" y="143" fill="#87b4c5" font-size="18" letter-spacing="4">ADAS WORKFLOW / SYSTEM MAP</text>
+    <text x="190" y="456" text-anchor="middle" font-size="22">Production schedules</text>
+    <text x="600" y="456" text-anchor="middle" font-size="22">Vehicle documentation</text>
+    <text x="1010" y="456" text-anchor="middle" font-size="22">Calibration planning</text>
+  </g>
+</svg>

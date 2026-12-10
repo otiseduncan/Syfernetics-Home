@@ -1,1 +1,8 @@
 public/videos/*.mp4 filter=lfs diff=lfs merge=lfs -text
+
+# Curated web delivery assets are small, self-contained deployment files.
+public/videos/evolution-of-x.mp4 -filter -diff -merge -text
+public/videos/omega-gpu.mp4 -filter -diff -merge -text
+public/videos/x-renderer-excerpt.mp4 -filter -diff -merge -text
+public/videos/xoduz-speaking-1448x1086.mp4 -filter -diff -merge -text
+public/videos/conductor-demo.mp4 -filter -diff -merge -text

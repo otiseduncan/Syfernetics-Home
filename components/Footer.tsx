@@ -41,6 +41,7 @@ export default function Footer() {
             <p className="font-semibold text-fg mb-2 uppercase tracking-widest text-xs">Development</p>
             <div className="flex flex-col gap-1.5">
               <a href="https://github.com/otiseduncan/Syfernetics-Home" className="transition hover:text-accent">GitHub</a>
+              <Link href="/projects/calibration-iq" className="transition hover:text-accent">Calibration IQ</Link>
               <Link href="/projects/axiom" className="transition hover:text-accent">AXIOM</Link>
               <Link href="/projects/baldwin-minute-watch" className="transition hover:text-accent">Baldwin Minute Watch</Link>
               <Link href="/projects/1776-forge" className="transition hover:text-accent">1776 FORGE</Link>

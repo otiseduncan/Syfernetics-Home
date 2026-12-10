@@ -19,15 +19,16 @@ export default function Header() {
         </Link>
 
         <button
-          className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-sm font-semibold text-fg md:hidden"
+          className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-sm font-semibold text-fg lg:hidden"
           onClick={() => setOpen((value) => !value)}
           aria-label="Toggle navigation"
+          aria-controls="mobile-navigation"
           aria-expanded={open}
         >
           Menu
         </button>
 
-        <div className="hidden items-center gap-4 lg:gap-6 md:flex">
+        <div className="hidden items-center gap-4 lg:gap-6 lg:flex">
           {topLevelPages.map((link) => (
             <Link
               key={link.href}
@@ -47,7 +48,7 @@ export default function Header() {
       </nav>
 
       {open && (
-        <div className="border-t border-white/10 bg-bg2 px-6 py-4 md:hidden">
+        <div id="mobile-navigation" className="max-h-[calc(100dvh-80px)] overflow-auto border-t border-white/10 bg-bg2 px-6 py-4 lg:hidden">
           <div className="mx-auto grid max-w-6xl gap-3">
             {topLevelPages.map((link) => (
               <Link

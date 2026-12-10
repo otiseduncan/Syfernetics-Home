@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import PageShell from '@/components/PageShell'
@@ -26,7 +27,7 @@ export default function ProjectPage() {
   return (
     <PageShell>
       <SectionShell eyebrow="Civic technology · Digital publishing" title="Baldwin Minute Watch" description={description} headingAs="h1">
-        <CardShell className="border-teal-300/25 bg-teal-400/5 p-6 md:p-8">
+        <div className="mb-8 grid gap-5 sm:grid-cols-2">{["Baldwin","Putnam"].map(county=><figure key={county} className="overflow-hidden rounded-2xl border border-cyan-300/20 bg-black"><Image src={"/images/archive/BMW-2026-12-09-"+county+"-Page-1-Cinematic.jpg"} alt={county+" cinematic newspaper front page, December 9"} width={1000} height={1400} className="h-auto w-full"/><figcaption className="p-4 text-sm text-slate-300">{county} edition / December 9, 2026</figcaption></figure>)}</div><CardShell className="border-teal-300/25 bg-teal-400/5 p-6 md:p-8">
           <p className="text-xs font-bold uppercase tracking-widest text-teal-300">Technology case study</p>
           <h2 className="mt-3 text-2xl font-bold text-white">What we are building</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
