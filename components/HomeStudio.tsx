@@ -39,19 +39,19 @@ function ServiceSignal({mark}: {mark:string}) {
 type StudioPlateProps = {
   id: 'packages' | 'process' | 'region' | 'lab'
   alt: string
-  sizes: string
+
 }
 
-function StudioPlate({ id, alt, sizes }: StudioPlateProps) {
+function StudioPlate({ id, alt }: StudioPlateProps) {
+  const image = `/images/editorial/2036-${id}`
   return (
     <div className={`${styles.plate} ${styles[id]}`} data-editorial-image={id}>
-      <Image
-        src={`/images/editorial/2036-${id}.webp`}
-        alt={alt}
-        fill
-        sizes={sizes}
-        className={styles.plateImage}
-      />
+      <picture>
+        <source media="(max-width: 767px)" srcSet={`${image}-mobile.webp`} type="image/webp" />
+        {/* Already encoded at both delivery widths; serve the files directly. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`${image}.webp`} alt={alt} decoding="async" fetchPriority="low" className={styles.plateImage} />
+      </picture>
     </div>
   )
 }
@@ -101,7 +101,7 @@ export default function HomeStudio() {
             <p className={styles.kicker}>STARTING PACKAGES</p>
             <h2 className="mt-3 text-balance text-3xl font-black text-white sm:text-5xl">Know the starting point.</h2>
             <p className="mt-4 max-w-xl leading-relaxed text-slate-300">Pick the closest fit. The final scope and quote depend on the work we agree to do.</p>
-            <StudioPlate id="packages" alt="Illustration of packaged technology services on a dark cyan-lit workbench" sizes="(max-width: 768px) 94vw, 45vw" />
+            <StudioPlate id="packages" alt="Illustration of packaged technology services on a dark cyan-lit workbench" />
             <Link href="/pricing" className={styles.textLink}>Compare all packages <span aria-hidden="true">→</span></Link>
           </div>
           <ul className={styles.priceList}>
@@ -119,7 +119,7 @@ export default function HomeStudio() {
 
       <section id="how-we-work" className="mx-auto max-w-6xl scroll-mt-24 py-12 sm:py-16">
         <div className={styles.processLead}>
-          <StudioPlate id="process" alt="Illustration of an engineering workbench with design sketches, a prototype, and test equipment" sizes="(max-width: 768px) 94vw, 61vw" />
+          <StudioPlate id="process" alt="Illustration of an engineering workbench with design sketches, a prototype, and test equipment" />
           <div className={styles.processCopy}>
             <p className={styles.kicker}>PROJECT PROCESS</p>
             <h2 className="mt-3 text-balance text-3xl font-black text-white sm:text-5xl">From first call to handoff.</h2>
@@ -146,7 +146,7 @@ export default function HomeStudio() {
             <Link href="/service-area" className={styles.textLink}>See the service area <span aria-hidden="true">→</span></Link>
           </div>
           <figure className={styles.regionFigure}>
-            <StudioPlate id="region" alt="Illustrated riverside town at dusk, inspired by Central Georgia" sizes="(max-width: 768px) 94vw, 58vw" />
+            <StudioPlate id="region" alt="Illustrated riverside town at dusk, inspired by Central Georgia" />
             <figcaption className={styles.regionCaption}>Central Georgia-inspired illustration</figcaption>
           </figure>
         </div>
@@ -169,7 +169,7 @@ export default function HomeStudio() {
       </section>
 
       <section className={`mx-auto mt-14 max-w-6xl ${styles.final}`} aria-labelledby="start-heading">
-        <StudioPlate id="lab" alt="Cinematic concept illustration of a cyan-lit technology lab" sizes="(max-width: 768px) 94vw, (max-width: 1280px) 94vw, 1152px" />
+        <StudioPlate id="lab" alt="Cinematic concept illustration of a cyan-lit technology lab" />
         <div className={styles.finalCopy}>
           <p className={styles.kicker}>FREE 20-MINUTE REVIEW</p>
           <h2 id="start-heading" className={styles.finalTitle}>YOUR VISION. OUR ENGINEERING.</h2>

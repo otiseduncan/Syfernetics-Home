@@ -45,9 +45,13 @@ if (process.env.REQUIRE_CONDUCTOR_DEMO) assert(x.includes('/videos/conductor-cyr
 if (process.env.REQUIRE_EDITORIAL_PASS) {
   for (const asset of [
     '/images/editorial/2036-packages.webp',
+    '/images/editorial/2036-packages-mobile.webp',
     '/images/editorial/2036-process.webp',
+    '/images/editorial/2036-process-mobile.webp',
     '/images/editorial/2036-region.webp',
+    '/images/editorial/2036-region-mobile.webp',
     '/images/editorial/2036-lab.webp',
+    '/images/editorial/2036-lab-mobile.webp',
     '/images/cyra-production-hero.webp',
     '/images/conductor-cyra-production.webp',
     '/images/editorial/baldwin-minute-watch-newsroom.webp',
