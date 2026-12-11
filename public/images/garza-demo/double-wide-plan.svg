@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 182" fill="none">
+  <title>Illustrative three-bedroom double-wide plan</title>
+  <rect width="460" height="182" fill="#f6f8f7"/>
+  <path d="M25 14h410v137H25z" fill="#fff"/>
+  <path d="M206 151H25V14h410v137H227" stroke="#263e4b" stroke-width="3.2"/>
+  <path d="M126 14v55m0 18v64m-101-45h37m18 0h46m128-92v47h19m17 0h25m0-47v36m0 18v29m0 18v36m0-69h120" stroke="#324d59" stroke-width="2.6"/>
+  <path d="M206 151v-21a21 21 0 0 1 21 21M126 69h18a18 18 0 0 1-18 18M62 106V88a18 18 0 0 1 18 18m193-45V44a17 17 0 0 1 17 17m25-11h18a18 18 0 0 1-18 18m0 29h18a18 18 0 0 1-18 18" stroke="#9aabaa" stroke-width="1.2"/>
+  <path d="M129 17h111v9h-98v25h-13z" fill="#e6eeea" stroke="#93a59e"/>
+  <g stroke="#75a3aa" stroke-width="3.4">
+    <path d="M54 14h34m75 0h40m146 0h44M25 42v26m410-24v25m0 37v25M54 151h31m67 0h35m158 0h42"/>
+  </g>
+  <g fill="#263e4b" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">
+    <text x="75" y="66">Bed 1</text><text x="75" y="133">Bath 1</text>
+    <text x="192" y="56">Kitchen</text><text x="210" y="102">Living / dining</text><text x="284" y="41">Bath 2</text>
+    <text x="375" y="52">Bed 2</text><text x="375" y="120">Bed 3</text>
+  </g>
+  <text x="230" y="174" text-anchor="middle" fill="#536773" font-family="Arial, sans-serif" font-size="11">Concept sketch · Not to scale</text>
+</svg>

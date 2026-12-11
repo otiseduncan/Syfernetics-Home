@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 182" fill="none">
+  <title>Illustrative two-bedroom single-wide plan</title>
+  <rect width="460" height="182" fill="#f6f8f7"/>
+  <path d="M14 45h40v86H14z" fill="#e5eae5" stroke="#81918c" stroke-width="2"/>
+  <path d="M20 46v83m7-83v83m7-83v83m7-83v83m7-83v83" stroke="#c3cec5"/>
+  <path d="M54 45h389v86H54z" fill="#fff"/>
+  <path d="M54 80V45h389v86H54v-31" stroke="#263e4b" stroke-width="3.2"/>
+  <path d="M227 45v63h17m16 0h17V45m0 63h24m17 0h32m0-63v66m0 18v2" stroke="#324d59" stroke-width="2.6"/>
+  <path d="M54 101h20a20 20 0 0 0-20-20m190 27V92a16 16 0 0 1 16 16m41 0V92a16 16 0 0 1 16 16m34 3h18a18 18 0 0 1-18 18" stroke="#9aabaa" stroke-width="1.2"/>
+  <path d="M153 47v11h61v17h10V47z" fill="#e6eeea" stroke="#93a59e"/>
+  <g stroke="#75a3aa" stroke-width="3.4">
+    <path d="M79 45h44m49 0h30m86 0h30m56 0h36M85 131h34m49 0h32m183 0h27"/>
+  </g>
+  <g fill="#263e4b" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">
+    <text x="33" y="91" font-size="11" transform="rotate(-90 33 91)">Porch</text>
+    <text x="106" y="93">Living</text><text x="185" y="93">Kitchen</text>
+    <text x="252" y="77">Bath</text><text x="314" y="77">Bed 2</text><text x="396" y="93">Bed 1</text>
+  </g>
+  <text x="230" y="162" text-anchor="middle" fill="#536773" font-family="Arial, sans-serif" font-size="11">Concept sketch · Not to scale</text>
+</svg>

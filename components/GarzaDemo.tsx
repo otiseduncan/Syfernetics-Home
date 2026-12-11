@@ -1,100 +1,313 @@
-/* eslint-disable react/no-unescaped-entities */
+import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
-import type {Metadata} from 'next'
+import './GarzaDemo.css'
 
-type Kind='homes'|'auto'
-const photos={
-  homeHero:'/images/garza-demo/homes-hero.jpg',
-  home1:'/images/garza-demo/homes-1.jpg',
-  home2:'/images/garza-demo/homes-2.jpg',
-  home3:'/images/garza-demo/homes-3.jpg',
-  autoHero:'/images/garza-demo/auto-hero.jpg',
-  auto1:'/images/garza-demo/auto-1.jpg',
-  auto2:'/images/garza-demo/auto-2.jpg',
-  auto3:'/images/garza-demo/auto-3.jpg'
+const assets = '/images/garza-demo'
+const notice = 'Syfernetics Concept Demonstration — Not an Official Garza Website.'
+const demos = {
+  homes: {
+    name: 'Garza Mobile Home Sales',
+    path: '/demos/garza-homes',
+    logo: 'home-logo', logoWidth: 380, logoHeight: 126,
+    hero: 'manufactured-home', heroWidth: 1280, heroHeight: 853,
+    heroAlt: 'A modern manufactured home with a low roofline, front steps and a landscaped lawn.',
+    description: 'Explore example manufactured homes, floor plans, land-home packages and rentals in this unofficial Syfernetics concept.',
+  },
+  auto: {
+    name: 'Garza Automotive Group',
+    path: '/demos/garza-auto',
+    logo: 'auto-logo', logoWidth: 600, logoHeight: 113,
+    hero: 'dealer-row', heroWidth: 1440, heroHeight: 1080,
+    heroAlt: 'A close view down a dealership row of white, black and red cars.',
+    description: 'Compare a sedan, pickup and SUV in this unofficial Syfernetics used-car dealership concept.',
+  },
 }
-const homeCards=[
-  {title:'The Magnolia',subtitle:'Spacious family living',spec:'3 beds    |   2 baths    |   1,680 sq ft',image:photos.home1,tag:'FAMILY FAVORITE'},
-  {title:'The Pinehurst',subtitle:'Easy, open-plan comfort',spec:'3 beds    |   2 baths    |   1,456 sq ft',image:photos.home2,tag:'POPULAR PLAN'},
-  {title:'The Heritage',subtitle:'Room to make it yours',spec:'4 beds    |   2 baths    |   2,048 sq ft',image:photos.home3,tag:'LAND + HOME'}
+type Kind = keyof typeof demos
+
+export function garzaMetadata(kind: Kind): Metadata {
+  const demo = demos[kind]
+  const title = `${demo.name} | Syfernetics Concept Demo`
+  const image = { url: `${assets}/${demo.hero}-share.jpg`, width: 1200, height: 630, alt: demo.heroAlt }
+  return {
+    title,
+    description: demo.description,
+    alternates: { canonical: demo.path },
+    robots: { index: false, follow: false },
+    openGraph: {
+      title, description: demo.description, url: demo.path, images: [image],
+      siteName: 'Syfernetics Concept Demonstrations', type: 'website', locale: 'en_US',
+    },
+    twitter: { card: 'summary_large_image', title, description: demo.description, images: [image] },
+  }
+}
+
+const homePlans = [
+  {
+    type: 'Single-wide', title: 'Porch-entry plan', specs: '2 bedrooms · 1 bath',
+    copy: 'Step in from a covered end porch. The living room and kitchen share one open space.',
+    photo: 'porch-single-wide', alt: 'A long red single-wide display home with a covered end porch and white railings.',
+    drawing: 'single-wide-plan', drawingAlt: 'Sample single-wide layout with the porch and living room at one end, a central kitchen and bath, and two bedrooms toward the back.',
+  },
+  {
+    type: 'Double-wide', title: 'Split-bedroom plan', specs: '3 bedrooms · 2 baths',
+    copy: 'The kitchen and living area sit between the main bedroom and two smaller bedrooms.',
+    photo: 'double-wide', alt: 'A double-wide manufactured display home with pale siding, a low front gable and black shutters.',
+    drawing: 'double-wide-plan', drawingAlt: 'Sample double-wide layout with the main bedroom and its bath on the left, open living space in the middle, and two bedrooms and a shared bath on the right.',
+  },
 ]
-const autoCards=[
-  {title:'Featured Pickup',subtitle:'Built for the road ahead',spec:'Trucks    |   Sample inventory',image:photos.auto1,tag:'TRUCKS'},
-  {title:'Sport & Performance',subtitle:'Find your next drive',spec:'Cars    |   Sample inventory',image:photos.auto2,tag:'CARS'},
-  {title:'Family SUV',subtitle:'Room for the whole crew',spec:'SUVs    |   Sample inventory',image:photos.auto3,tag:'SUVS'}
+
+const homeOptions = [
+  {
+    title: 'Manufactured-home sales', image: 'georgia-display',
+    alt: 'People walking between manufactured display homes at the Georgia National Fair in Perry.',
+    copy: 'On a display lot, walk through a single-wide and a double-wide. Compare the room widths, storage and entry steps in person.',
+  },
+  {
+    title: 'Land-home packages', image: 'land-home',
+    alt: 'A manufactured home section with a recessed porch arriving at a prepared homesite bordered by trees.',
+    copy: 'Start with the parcel. Driveway access, the foundation and utility connections all help determine how a home fits the land.',
+  },
+  {
+    title: 'Rental homes', image: 'rental-community',
+    alt: 'A row of manufactured homes on lawns around a community pond.',
+    copy: 'Ask what the lease covers, who maintains the lot, which utilities are included and how to request repairs.',
+  },
 ]
-export function GarzaDemo({kind}:{kind:Kind}){
-  const homes=kind==='homes'
-  const name=homes?'Garza Mobile Home Sales':'Garza Auto Sales'
-  const cards=homes?homeCards:autoCards
-  const image=homes?photos.homeHero:photos.autoHero
-  const accent=homes?'#b91c1c':'#e11d2e'
-  const root=homes?'/demos/garza-homes':'/demos/garza-auto'
-  return <div className={homes?'garza-demo garza-homes':'garza-demo garza-auto'} style={{background:homes?'#f5f6f8':'#0b1017',color:homes?'#13243a':'white',fontFamily:'Arial, Helvetica, sans-serif',minHeight:'100vh'}}>
-    <style>{`
-      body:has(.garza-demo) > * > body > header,body:has(.garza-demo) > * > body > footer{display:none}
-      body:has(.garza-demo) header.sticky,body:has(.garza-demo) footer.border-t{display:none!important}
-      .garza-demo *{box-sizing:border-box}
-      .garza-demo .garza-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:1300px;margin:auto;padding:19px 28px}
-      .garza-demo .garza-links{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
-      .garza-demo .garza-links a{font-weight:700;font-size:14px;text-decoration:none;color:inherit}
-      .garza-demo .garza-hero{min-height:500px;background-size:cover;background-position:center;display:flex;align-items:center}
-      .garza-demo .garza-content{max-width:1300px;margin:auto;width:100%;padding:76px 30px}
-      .garza-demo .garza-hero h1{font-size:clamp(40px,6vw,77px);font-weight:900;letter-spacing:-.05em;line-height:1.03;max-width:770px;margin:18px 0}
-      .garza-demo .garza-btn{display:inline-flex;padding:16px 25px;border-radius:9px;background:#c81725;color:white;text-decoration:none;font-weight:800;align-items:center;justify-content:center}
-      .garza-demo .garza-btn-alt{background:transparent;border:2px solid white}
-      .garza-demo .garza-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-      .garza-demo .garza-card{overflow:hidden;border-radius:17px;background:white;color:#13243a;box-shadow:0 8px 26px #00000018}
-      .garza-demo .garza-card img{width:100%;height:220px;object-fit:cover}
-      .garza-demo .garza-card-inner{padding:21px}
-      .garza-demo .garza-tag{display:inline-block;background:#c81725;color:white;font-weight:800;font-size:10px;letter-spacing:.12em;padding:7px 11px;border-radius:4px}
-      .garza-demo .garza-section{max-width:1300px;margin:auto;padding:65px 28px}
-      .garza-demo .garza-section h2{font-size:clamp(29px,4vw,44px);font-weight:900;letter-spacing:-.035em}
-      .garza-demo .garza-perks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1300px;margin:auto;padding:24px 28px}
-      .garza-demo .garza-perks div{font-weight:800;font-size:15px;text-align:center;padding:13px 8px}
-      .garza-demo .garza-perks span{display:block;font-size:28px;margin-bottom:10px}
-      @media(max-width:760px){.garza-demo .garza-nav{padding:15px 18px}.garza-demo .garza-links{display:none}.garza-demo .garza-hero{min-height:510px}.garza-demo .garza-content{padding:64px 23px}.garza-demo .garza-grid{grid-template-columns:1fr}.garza-demo .garza-perks{grid-template-columns:repeat(2,1fr)}.garza-demo .garza-card img{height:230px}}
-    `}</style>
-    <div style={{background:homes?'#14263e':'#090e14',color:'white',fontSize:12,padding:'10px 24px',textAlign:'center',letterSpacing:'.04em'}}>
-      SYFERNETICS CONCEPT DEMONSTRATION     NOT AN OFFICIAL GARZA WEBSITE   |  Sample listings and images
+
+const vehicles = [
+  {
+    type: 'Sedan', title: 'Toyota Camry', image: 'camry',
+    alt: 'A silver four-door Toyota Camry sedan viewed from the front left.',
+    copy: 'Four doors and a separate trunk make it easy to keep bags out of the passenger space.',
+  },
+  {
+    type: 'Pickup', title: 'Ford F-150', image: 'f150',
+    alt: 'A black Ford F-150 crew-cab pickup with an open bed on a paved lot.',
+    copy: 'A crew cab pairs a second row of seating with an open bed for tools or weekend projects.',
+  },
+  {
+    type: 'SUV', title: 'Honda CR-V', image: 'cr-v',
+    alt: 'A white Honda CR-V crossover parked on a gravel road.',
+    copy: 'The rear liftgate opens into the cabin, so groceries, luggage and bulky gear are easy to reach.',
+  },
+]
+
+const shoppingTopics = [
+  ['Vehicle history', 'Ask to see service records and a vehicle history report for the specific car you want to see.'],
+  ['Test drive', 'Check visibility, seating comfort and how the vehicle feels on roads similar to your usual drive.'],
+  ['Purchase costs', 'Ask for an itemized out-the-door total. If you plan to finance, compare the rate, term and total of payments.'],
+]
+
+const inquiries = {
+  homes: [
+    ['A floor-plan walkthrough', 'Could I walk through a single-wide and a double-wide to compare the kitchen, bedrooms and storage?'],
+    ['A home on my land', 'I already have a parcel. What would you need to know about the driveway, utilities and home site?'],
+    ['Renting a home', 'Which costs would the lease cover, and who would I contact about maintenance?'],
+  ],
+  auto: [
+    ['A closer look at a vehicle', 'Could I see the service history and compare the cargo space with another vehicle?'],
+    ['Planning a test drive', 'What should I bring for a test drive, and could I try the vehicle on both town streets and the highway?'],
+    ['Comparing purchase costs', 'Could I see an itemized total and review the terms before deciding how to pay?'],
+  ],
+}
+
+function Icon({ name }: { name: 'arrow' | 'chevron' | 'pin' }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      {name === 'arrow' && <path d="M4 12h15m-6-6 6 6-6 6" />}
+      {name === 'chevron' && <path d="m6 9 6 6 6-6" />}
+      {name === 'pin' && <><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.3" /></>}
+    </svg>
+  )
+}
+
+function FloorPlans() {
+  return (
+    <section className="garza-section garza-wrap" id="inventory" aria-labelledby="plans-title">
+      <h2 id="plans-title">Featured floor plans</h2>
+      <p className="garza-intro">Compare two illustrative layouts. Each photograph shows the home type, and each sketch is a concept drawn for this demo.</p>
+      <div className="garza-plans">
+        {homePlans.map(plan => (
+          <article key={plan.type} className="garza-plan">
+            <div className="garza-plan-overview">
+              <Image unoptimized src={`${assets}/${plan.photo}.webp`} width={760} height={507} alt={plan.alt} />
+              <div className="garza-plan-copy">
+                <span className="garza-type">{plan.type}</span>
+                <h3>{plan.title}</h3>
+                <p className="garza-spec">{plan.specs}</p>
+                <p>{plan.copy}</p>
+              </div>
+            </div>
+            <details className="garza-plan-detail">
+              <summary>View sample layout<span className="sr-only"> for the {plan.type.toLowerCase()}</span><Icon name="chevron" /></summary>
+              <Image unoptimized src={`${assets}/${plan.drawing}.svg`} width={460} height={182} alt={plan.drawingAlt} />
+            </details>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function HomeOptions() {
+  return (
+    <section className="garza-band" id="services" aria-labelledby="options-title">
+      <div className="garza-section garza-wrap">
+        <h2 id="options-title">Home sales, land and rentals</h2>
+        <div className="garza-grid">
+          {homeOptions.map(option => (
+            <article className="garza-option" key={option.title}>
+              <Image unoptimized src={`${assets}/${option.image}.webp`} width={760} height={500} alt={option.alt} />
+              <h3>{option.title}</h3>
+              <p>{option.copy}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Vehicles() {
+  return (
+    <section className="garza-section garza-wrap" id="inventory" aria-labelledby="vehicles-title">
+      <h2 id="vehicles-title">Featured vehicles</h2>
+      <p className="garza-intro">Three examples to compare by body style. The photos and descriptions are illustrative.</p>
+      <div className="garza-grid">
+        {vehicles.map(vehicle => (
+          <article className="garza-vehicle" key={vehicle.title}>
+            <Image unoptimized src={`${assets}/${vehicle.image}.webp`} width={800} height={480} alt={vehicle.alt} />
+            <div>
+              <span className="garza-type">{vehicle.type}</span>
+              <h3>{vehicle.title}</h3>
+              <p>{vehicle.copy}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function BuyingGuide() {
+  return (
+    <section className="garza-band" id="services" aria-labelledby="guide-title">
+      <div className="garza-section garza-wrap">
+        <h2 id="guide-title">Used-vehicle buying guide</h2>
+        <div className="garza-grid garza-guide">
+          {shoppingTopics.map(([title, copy]) => <article key={title}><h3>{title}</h3><p>{copy}</p></article>)}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Inquiries({ kind }: { kind: Kind }) {
+  return (
+    <section className="garza-section garza-wrap garza-inquiries" id="contact" aria-labelledby="inquiry-title">
+      <div>
+        <h2 id="inquiry-title">Customer inquiries</h2>
+        <p className="garza-intro">Choose a topic to preview a sample question. This demonstration stays in your browser.</p>
+      </div>
+      <div className="garza-questions">
+        {inquiries[kind].map(([topic, question]) => (
+          <details key={topic}>
+            <summary>{topic}<Icon name="chevron" /></summary>
+            <p>{question}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+const commons = 'https://commons.wikimedia.org/wiki/File:'
+const shareAlike = 'https://creativecommons.org/licenses/by-sa/'
+const credits = {
+  homes: [
+    ['Manufactured home exterior', 'Cavco Industries', commons + 'A_Cavco_Manufactured_Home.jpg', 'CC BY-SA 4.0', shareAlike + '4.0/'],
+    ['Porch-entry single-wide', 'Michael Barera', commons + 'Commerce_March_2017_016_(Legacy_Housing_mobile_home).jpg', 'CC BY-SA 4.0', shareAlike + '4.0/'],
+    ['Double-wide display home', 'Riverview Homes, Inc.', commons + 'Exterior_Sectional.jpg', 'CC BY-SA 3.0', shareAlike + '3.0/'],
+    ['Display homes in Perry, Georgia', 'Michael Rivera', commons + 'Georgia_National_Fair_2014_018.JPG', 'CC BY-SA 4.0', shareAlike + '4.0/'],
+    ['Home at its installation site', 'Jim Heaphy', commons + 'Manufactured_house_1.jpg', 'CC BY-SA 4.0', shareAlike + '4.0/'],
+    ['Deerfield Run community', 'sunarms', commons + 'DeerfieldRun.jpg', 'CC BY-SA 3.0', shareAlike + '3.0/'],
+  ],
+  auto: [
+    ['Dealership row', 'Pexels', 'https://www.pexels.com/photo/164634/', 'Pexels License', 'https://www.pexels.com/license/'],
+    ['Toyota Camry', 'Kevauto', commons + '2018_Toyota_Camry_LE_front_6.13.18.jpg', 'CC BY-SA 4.0', shareAlike + '4.0/'],
+    ['Ford F-150', 'Pexels', 'https://www.pexels.com/photo/33336584/', 'Pexels License', 'https://www.pexels.com/license/'],
+    ['Honda CR-V', 'Unsplash', 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b', 'Unsplash License', 'https://unsplash.com/license'],
+  ],
+}
+
+function DemoFooter({ kind }: { kind: Kind }) {
+  const other = kind === 'homes' ? demos.auto : demos.homes
+  return (
+    <footer className="garza-footer">
+      <div className="garza-wrap">
+        <div className="garza-footer-row">
+          <p>{notice}</p>
+          <Link href={other.path} prefetch={false}>{kind === 'homes' ? 'Auto sales demo' : 'Mobile homes demo'}<Icon name="arrow" /></Link>
+        </div>
+        <details className="garza-credits">
+          <summary>Image credits<Icon name="chevron" /></summary>
+          <p>Reference photographs are resized and cropped for display. Each photograph retains its listed license.</p>
+          <ul>
+            {credits[kind].map(([label, author, source, license, url]) => (
+              <li key={label}><a href={source}>{label}</a> by {author} · <a href={url}>{license}</a></li>
+            ))}
+          </ul>
+          <p>Business logo from <a href={kind === 'homes' ? 'https://www.garzamobilehomes.com/' : 'https://garzaautomotive.com/'}>{demos[kind].name}</a>.</p>
+        </details>
+      </div>
+    </footer>
+  )
+}
+
+export function GarzaDemo({ kind }: { kind: Kind }) {
+  const demo = demos[kind]
+  const homes = kind === 'homes'
+  return (
+    <div id="top" className={`garza-demo garza-${kind}`}>
+      <div className="garza-notice">{notice}</div>
+      <header className="garza-header">
+        <div className="garza-wrap garza-nav">
+          <a className="garza-brand" href="#top">
+            <Image unoptimized src={`${assets}/${demo.logo}.webp`} width={demo.logoWidth} height={demo.logoHeight} alt={demo.name} loading="eager" />
+          </a>
+          <nav aria-label={`${demo.name} demo navigation`}>
+            <a href="#inventory">{homes ? 'Floor plans' : 'Vehicles'}</a>
+            <a href="#services">{homes ? 'Home options' : 'Buying guide'}</a>
+            <a href="#contact" className="garza-nav-cta">Inquiries<Icon name="arrow" /></a>
+          </nav>
+        </div>
+      </header>
+      <main>
+        <section className="garza-hero" aria-labelledby="hero-title">
+          <div className="garza-wrap garza-hero-grid">
+            <div className="garza-hero-copy">
+              <p className="garza-location"><Icon name="pin" />Milledgeville, Georgia</p>
+              <h1 id="hero-title">{homes ? <>Manufactured homes for <em>Middle Georgia.</em></> : <>Used cars, trucks <em>&amp; SUVs.</em></>}</h1>
+              <p>{homes
+                ? 'Walk through single-wide and double-wide layouts, explore a home on your own land, or see what to ask before renting.'
+                : 'Start with the way you drive. Compare three everyday body styles and see what to look for on a test drive.'}</p>
+              <div className="garza-actions">
+                <a className="garza-button" href="#inventory">{homes ? 'Explore floor plans' : 'Compare vehicles'}<Icon name="arrow" /></a>
+                <a className="garza-text-link" href="#services">{homes ? 'Buying & renting' : 'Buying guide'}</a>
+              </div>
+            </div>
+            <picture className="garza-hero-photo">
+              <source media="(max-width: 640px)" srcSet={`${assets}/${demo.hero}-small.webp`} />
+              {/* eslint-disable-next-line @next/next/no-img-element -- The picture selects a pre-sized local image before the high-priority fetch. */}
+              <img src={`${assets}/${demo.hero}.webp`} width={demo.heroWidth} height={demo.heroHeight} alt={demo.heroAlt} loading="eager" fetchPriority="high" />
+            </picture>
+          </div>
+        </section>
+        {homes ? <><FloorPlans /><HomeOptions /></> : <><Vehicles /><BuyingGuide /></>}
+        <Inquiries kind={kind} />
+      </main>
+      <DemoFooter kind={kind} />
     </div>
-    <header style={{background:homes?'white':'#0b1017',color:homes?'#14263e':'white',borderBottom:'1px solid #9993'}}>
-      <div className="garza-nav">
-        <Link href={root} style={{display:'flex',alignItems:'center',gap:12,textDecoration:'none',color:'inherit'}}>
-          <div style={{height:48,width:48,borderRadius:11,background:accent,color:'white',display:'grid',placeItems:'center',fontWeight:900,fontSize:28}}>G</div>
-          <div><div style={{fontWeight:900,fontSize:22,lineHeight:1.1,letterSpacing:'-.04em'}}>GARZA</div><div style={{fontWeight:700,fontSize:11,letterSpacing:'.12em'}}>{homes?'MOBILE HOME SALES':'AUTO SALES'}</div></div>
-        </Link>
-        <nav className="garza-links"><a href="#inventory">{homes?'Explore Homes':'Inventory'}</a><a href="#services">{homes?'Land + Home':'Financing'}</a><a href="#about">Why Garza</a><a href="#contact">Contact</a></nav>
-        <a href="#contact" className="garza-btn" style={{padding:'12px 17px',fontSize:13}}>{homes?'Schedule a Tour':'Get in Touch'}</a>
-      </div>
-    </header>
-    <section className="garza-hero" style={{backgroundImage:`linear-gradient(90deg,rgba(7,18,30,.94),rgba(7,18,30,.62) 50%,rgba(7,18,30,.10)),url("${image}")`,color:'white'}}>
-      <div className="garza-content">
-        <div style={{fontWeight:800,letterSpacing:'.18em',fontSize:12,color:'#fda4a4'}}>{homes?'WELCOME HOME   |  MIDDLE GEORGIA':'DRIVE SOMETHING GREAT   |  MIDDLE GEORGIA'}</div>
-        <h1>{homes?<>Your next chapter starts <span style={{color:'#ff6670'}}>at home.</span></>:<>Find a vehicle that <span style={{color:'#ff6670'}}>moves you.</span></>}</h1>
-        <p style={{fontSize:20,maxWidth:590,lineHeight:1.5,color:'#e5e7eb'}}>{homes?'Explore manufactured homes, land-home packages, and rental possibilities. A better way to picture what comes next.':'Browse quality pre-owned cars, trucks, and SUVs. A straightforward, modern way to shop for your next ride.'}</p>
-        <div style={{display:'flex',flexWrap:'wrap',gap:13,marginTop:30}}><a href="#inventory" className="garza-btn">{homes?'Explore Our Homes':'Explore Inventory'}    </a><a href="#contact" className="garza-btn garza-btn-alt">{homes?'Plan a Visit':'Ask a Question'}</a></div>
-      </div>
-    </section>
-    <div style={{background:homes?'#14263e':'#131e2b',color:'white'}}>
-      <div className="garza-perks">{(homes?[['   ','Manufactured Homes'],[' - ','Land + Home Packages'],['   ','Rental Options'],['   ','Local Service']]:[['   ','Quality Selection'],['  -','Financing Conversations'],['   ','Trade-In Options'],['   ','Friendly Service']]).map(([ic,t])=><div key={t}><span style={{color:'#fb7185'}}>{ic}</span>{t}</div>)}</div>
-    </div>
-    <section id="inventory" className="garza-section">
-      <div style={{display:'flex',justifyContent:'space-between',alignItems:'end',gap:16,marginBottom:25,flexWrap:'wrap'}}>
-        <div><p style={{color:accent,fontWeight:900,fontSize:12,letterSpacing:'.17em'}}>EXPLORE THE POSSIBILITIES</p><h2>{homes?'Find a place to call yours':'Featured vehicles'}</h2><p style={{opacity:.7,marginTop:8}}>Illustrative listings for this Syfernetics design preview.</p></div>
-        <a href="#contact" style={{color:accent,fontWeight:800,textDecoration:'none'}}>Ask about availability    </a>
-      </div>
-      <div className="garza-grid">{cards.map(c=><article key={c.title} className="garza-card"><div style={{position:'relative'}}><img src={c.image} alt={c.title}/><span className="garza-tag" style={{position:'absolute',top:14,left:14}}>{c.tag}</span></div><div className="garza-card-inner"><h3 style={{fontWeight:900,fontSize:23,marginBottom:6}}>{c.title}</h3><p style={{color:'#64748b',marginBottom:9}}>{c.subtitle}</p><p style={{fontSize:13,fontWeight:700,marginBottom:20}}>{c.spec}</p><a href="#contact" style={{display:'inline-block',padding:'10px 16px',border:'1px solid #c81725',borderRadius:7,color:'#a20e1b',fontWeight:800,textDecoration:'none'}}>Learn More    </a></div></article>)}</div>
-    </section>
-    <section id="services" style={{background:homes?'#e9edf3':'#14202d',color:homes?'#14263e':'white'}}>
-      <div className="garza-section" style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(260px,1fr))',gap:35,alignItems:'center'}}>
-        <div><p style={{color:accent,fontWeight:900,letterSpacing:'.14em',fontSize:12}}>{homes?'MORE THAN A HOME':'MORE THAN A CAR'}</p><h2 style={{margin:'12px 0 18px'}}>{homes?'Your home. Your land. Your future.':'Shop confidently. Drive happily.'}</h2><p style={{fontSize:17,lineHeight:1.75,opacity:.8}}>{homes?'Explore floor plans, imagine the right property, and discover what a land-home package could look like. This demo makes the process feel approachable.':'See vehicles at a glance, explore options, and make the next step easy. This demo shows how an inventory-first site could bring more buyers through the door.'}</p></div>
-        <div style={{background:homes?'white':'#1d3043',padding:30,borderRadius:20,boxShadow:'0 12px 35px #0002'}}><h3 style={{fontSize:24,fontWeight:900,marginBottom:18}}>{homes?'Start with what matters':'Your next steps'}</h3>{(homes?['Choose your ideal floor plan','Explore land-home possibilities','Talk through available options']:['Explore featured vehicles','Ask about financing options','Plan a visit or test drive']).map((v,i)=><div key={v} style={{padding:'14px 0',borderBottom:'1px solid #9993',fontWeight:700}}><span style={{color:accent,marginRight:14}}>0{i+1}</span>{v}</div>)}</div>
-      </div>
-    </section>
-    <section id="contact" style={{background:homes?'#14263e':'#090e14',color:'white',textAlign:'center',padding:'75px 25px'}}>
-      <div style={{maxWidth:750,margin:'auto'}}><p style={{color:'#fda4a4',letterSpacing:'.15em',fontSize:12,fontWeight:900}}>LET'S TALK ABOUT WHAT'S NEXT</p><h2 style={{fontSize:'clamp(34px,5vw,56px)',fontWeight:900,margin:'18px 0'}}>Make your next move.</h2><p style={{color:'#cbd5e1',fontSize:18,lineHeight:1.6}}>This is a visual concept, not an operating dealership website. In a real launch, this section could connect visitors directly with the business.</p><a className="garza-btn" href="https://syfernetics.com/contact" style={{marginTop:28}}>Ask Syfernetics About This Demo    </a></div>
-    </section>
-    <footer style={{padding:'25px',background:'#060a10',color:'#9ca3af',fontSize:12,textAlign:'center'}}>   2026 Syfernetics   |  Unofficial concept demonstration for {name}. Images and listings are illustrative. <Link href="/demos/garza-homes" style={{color:'#e5e7eb'}}>Homes Demo</Link>   |  <Link href="/demos/garza-auto" style={{color:'#e5e7eb'}}>Auto Demo</Link></footer>
-  </div>
+  )
 }
