@@ -4,24 +4,24 @@ import type {Metadata} from 'next'
 
 type Kind='homes'|'auto'
 const photos={
-  homeHero:'/images/garza-demo/1600596542815-ffad4c1539a9.jpg',
-  home1:'/images/garza-demo/1600607687939-ce8a6c25118c.jpg',
-  home2:'/images/garza-demo/1600585154340-be6161a56a0c.jpg',
-  home3:'/images/garza-demo/1568605114967-8130f3a36994.jpg',
-  autoHero:'/images/garza-demo/1503376780353-7e6692767b70.jpg',
-  auto1:'/images/garza-demo/1549317661-bd32c8ce0db2.jpg',
-  auto2:'/images/garza-demo/1552519507-da3b142c6e3d.jpg',
-  auto3:'/images/garza-demo/1519641471654-76ce0107ad1b.jpg'
+  homeHero:'/images/garza-demo/homes-hero.jpg',
+  home1:'/images/garza-demo/homes-1.jpg',
+  home2:'/images/garza-demo/homes-2.jpg',
+  home3:'/images/garza-demo/homes-3.jpg',
+  autoHero:'/images/garza-demo/auto-hero.jpg',
+  auto1:'/images/garza-demo/auto-1.jpg',
+  auto2:'/images/garza-demo/auto-2.jpg',
+  auto3:'/images/garza-demo/auto-3.jpg'
 }
 const homeCards=[
-  {title:'The Magnolia',subtitle:'Spacious family living',spec:'3 beds  Â·  2 baths  Â·  1,680 sq ft',image:photos.home1,tag:'FAMILY FAVORITE'},
-  {title:'The Pinehurst',subtitle:'Easy, open-plan comfort',spec:'3 beds  Â·  2 baths  Â·  1,456 sq ft',image:photos.home2,tag:'POPULAR PLAN'},
-  {title:'The Heritage',subtitle:'Room to make it yours',spec:'4 beds  Â·  2 baths  Â·  2,048 sq ft',image:photos.home3,tag:'LAND + HOME'}
+  {title:'The Magnolia',subtitle:'Spacious family living',spec:'3 beds  Â |   2 baths  Â |   1,680 sq ft',image:photos.home1,tag:'FAMILY FAVORITE'},
+  {title:'The Pinehurst',subtitle:'Easy, open-plan comfort',spec:'3 beds  Â |   2 baths  Â |   1,456 sq ft',image:photos.home2,tag:'POPULAR PLAN'},
+  {title:'The Heritage',subtitle:'Room to make it yours',spec:'4 beds  Â |   2 baths  Â |   2,048 sq ft',image:photos.home3,tag:'LAND + HOME'}
 ]
 const autoCards=[
-  {title:'Featured Pickup',subtitle:'Built for the road ahead',spec:'Trucks  Â·  Sample inventory',image:photos.auto1,tag:'TRUCKS'},
-  {title:'Sport & Performance',subtitle:'Find your next drive',spec:'Cars  Â·  Sample inventory',image:photos.auto2,tag:'CARS'},
-  {title:'Family SUV',subtitle:'Room for the whole crew',spec:'SUVs  Â·  Sample inventory',image:photos.auto3,tag:'SUVS'}
+  {title:'Featured Pickup',subtitle:'Built for the road ahead',spec:'Trucks  Â |   Sample inventory',image:photos.auto1,tag:'TRUCKS'},
+  {title:'Sport & Performance',subtitle:'Find your next drive',spec:'Cars  Â |   Sample inventory',image:photos.auto2,tag:'CARS'},
+  {title:'Family SUV',subtitle:'Room for the whole crew',spec:'SUVs  Â |   Sample inventory',image:photos.auto3,tag:'SUVS'}
 ]
 export function GarzaDemo({kind}:{kind:Kind}){
   const homes=kind==='homes'
@@ -56,7 +56,7 @@ export function GarzaDemo({kind}:{kind:Kind}){
       @media(max-width:760px){.garza-demo .garza-nav{padding:15px 18px}.garza-demo .garza-links{display:none}.garza-demo .garza-hero{min-height:510px}.garza-demo .garza-content{padding:64px 23px}.garza-demo .garza-grid{grid-template-columns:1fr}.garza-demo .garza-perks{grid-template-columns:repeat(2,1fr)}.garza-demo .garza-card img{height:230px}}
     `}</style>
     <div style={{background:homes?'#14263e':'#090e14',color:'white',fontSize:12,padding:'10px 24px',textAlign:'center',letterSpacing:'.04em'}}>
-      SYFERNETICS CONCEPT DEMONSTRATION â€” NOT AN OFFICIAL GARZA WEBSITE Â· Sample listings and images
+      SYFERNETICS CONCEPT DEMONSTRATION â€” NOT AN OFFICIAL GARZA WEBSITE Â |  Sample listings and images
     </div>
     <header style={{background:homes?'white':'#0b1017',color:homes?'#14263e':'white',borderBottom:'1px solid #9993'}}>
       <div className="garza-nav">
@@ -70,14 +70,14 @@ export function GarzaDemo({kind}:{kind:Kind}){
     </header>
     <section className="garza-hero" style={{backgroundImage:`linear-gradient(90deg,rgba(7,18,30,.94),rgba(7,18,30,.62) 50%,rgba(7,18,30,.10)),url("${image}")`,color:'white'}}>
       <div className="garza-content">
-        <div style={{fontWeight:800,letterSpacing:'.18em',fontSize:12,color:'#fda4a4'}}>{homes?'WELCOME HOME Â· MIDDLE GEORGIA':'DRIVE SOMETHING GREAT Â· MIDDLE GEORGIA'}</div>
+        <div style={{fontWeight:800,letterSpacing:'.18em',fontSize:12,color:'#fda4a4'}}>{homes?'WELCOME HOME Â |  MIDDLE GEORGIA':'DRIVE SOMETHING GREAT Â |  MIDDLE GEORGIA'}</div>
         <h1>{homes?<>Your next chapter starts <span style={{color:'#ff6670'}}>at home.</span></>:<>Find a vehicle that <span style={{color:'#ff6670'}}>moves you.</span></>}</h1>
         <p style={{fontSize:20,maxWidth:590,lineHeight:1.5,color:'#e5e7eb'}}>{homes?'Explore manufactured homes, land-home packages, and rental possibilities. A better way to picture what comes next.':'Browse quality pre-owned cars, trucks, and SUVs. A straightforward, modern way to shop for your next ride.'}</p>
         <div style={{display:'flex',flexWrap:'wrap',gap:13,marginTop:30}}><a href="#inventory" className="garza-btn">{homes?'Explore Our Homes':'Explore Inventory'} â†’</a><a href="#contact" className="garza-btn garza-btn-alt">{homes?'Plan a Visit':'Ask a Question'}</a></div>
       </div>
     </section>
     <div style={{background:homes?'#14263e':'#131e2b',color:'white'}}>
-      <div className="garza-perks">{(homes?[['âŒ‚','Manufactured Homes'],['â—‡','Land + Home Packages'],['âœ¦','Rental Options'],['â™¡','Local Service']]:[['âœ“','Quality Selection'],['â†—','Financing Conversations'],['â‡„','Trade-In Options'],['â˜…','Friendly Service']]).map(([ic,t])=><div key={t}><span style={{color:'#fb7185'}}>{ic}</span>{t}</div>)}</div>
+      <div className="garza-perks">{(homes?[['âŒ‚','Manufactured Homes'],['â-‡','Land + Home Packages'],['âœ¦','Rental Options'],['â™¡','Local Service']]:[['âœ“','Quality Selection'],['â†-','Financing Conversations'],['â‡„','Trade-In Options'],['â˜…','Friendly Service']]).map(([ic,t])=><div key={t}><span style={{color:'#fb7185'}}>{ic}</span>{t}</div>)}</div>
     </div>
     <section id="inventory" className="garza-section">
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'end',gap:16,marginBottom:25,flexWrap:'wrap'}}>
@@ -95,6 +95,6 @@ export function GarzaDemo({kind}:{kind:Kind}){
     <section id="contact" style={{background:homes?'#14263e':'#090e14',color:'white',textAlign:'center',padding:'75px 25px'}}>
       <div style={{maxWidth:750,margin:'auto'}}><p style={{color:'#fda4a4',letterSpacing:'.15em',fontSize:12,fontWeight:900}}>LET'S TALK ABOUT WHAT'S NEXT</p><h2 style={{fontSize:'clamp(34px,5vw,56px)',fontWeight:900,margin:'18px 0'}}>Make your next move.</h2><p style={{color:'#cbd5e1',fontSize:18,lineHeight:1.6}}>This is a visual concept, not an operating dealership website. In a real launch, this section could connect visitors directly with the business.</p><a className="garza-btn" href="https://syfernetics.com/contact" style={{marginTop:28}}>Ask Syfernetics About This Demo â†’</a></div>
     </section>
-    <footer style={{padding:'25px',background:'#060a10',color:'#9ca3af',fontSize:12,textAlign:'center'}}>Â© 2026 Syfernetics Â· Unofficial concept demonstration for {name}. Images and listings are illustrative. <Link href="/demos/garza-homes" style={{color:'#e5e7eb'}}>Homes Demo</Link> Â· <Link href="/demos/garza-auto" style={{color:'#e5e7eb'}}>Auto Demo</Link></footer>
+    <footer style={{padding:'25px',background:'#060a10',color:'#9ca3af',fontSize:12,textAlign:'center'}}>Â© 2026 Syfernetics Â |  Unofficial concept demonstration for {name}. Images and listings are illustrative. <Link href="/demos/garza-homes" style={{color:'#e5e7eb'}}>Homes Demo</Link> Â |  <Link href="/demos/garza-auto" style={{color:'#e5e7eb'}}>Auto Demo</Link></footer>
   </div>
 }
